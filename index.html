@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="bloomly-version" content="20261130193727">
-<link rel="icon" type="image/png" sizes="256x256" href="bloomly-256.png?v=20261130193727">
+<meta name="bloomly-version" content="20261130194744">
+<link rel="icon" type="image/png" sizes="256x256" href="bloomly-256.png?v=20261130194744">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style><title>Bloomsette</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -384,6 +384,21 @@ textarea.inp{min-height:92px;resize:vertical}
 .vdream .vrow{background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 28%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--gold) 55%,transparent)}.vdream .vrow b{text-decoration:none;color:var(--ink)}
 .vstep-row{display:flex;align-items:center;gap:6px}.vstep-row .vstep{flex:1;min-width:0}.vstep-x{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:var(--text2);flex:none}
 .vd-habit{display:flex;align-items:center;gap:10px;margin-top:8px}.vd-hbar{width:56px;height:6px;border-radius:6px;background:var(--track);overflow:hidden;flex:none}.vd-hbar i{display:block;height:100%;background:var(--lav-deep);border-radius:6px}
+.gj-today{background:linear-gradient(150deg,color-mix(in srgb,var(--rose) 75%,var(--card)),color-mix(in srgb,var(--peach) 45%,var(--card)) 60%,color-mix(in srgb,var(--lav) 30%,var(--card)))}
+.gj-today h3{font-family:var(--f-display);font-size:24px;color:var(--ink);margin-top:4px}
+.gj-prompt{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin-top:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--card) 70%,transparent);font-size:13.5px;color:var(--ink);font-style:italic}
+.gj-prompt span{color:#D97A95;flex:none;display:grid}.gj-prompt small{margin-left:auto;color:var(--text2);flex:none;display:grid}
+.gj-list{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.gj-list li{font-size:14.5px;color:var(--ink)}.gj-list li span{margin-right:6px}.gj-list button{color:var(--text2);opacity:.6;vertical-align:middle}
+.gj-hint{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);margin-top:8px}
+.gj-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px;text-align:center}
+.gj-cal b{font-size:10.5px;color:var(--text2);font-weight:700}
+.gj-cal span{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:12px;color:var(--text2);background:var(--bg2)}
+.gj-cal span.on{background:color-mix(in srgb,var(--rose) 80%,#F2A9BC);color:#C2607F}.gj-cal span.td{box-shadow:inset 0 0 0 1.6px var(--lav-deep);color:var(--ink);font-weight:700}.gj-cal span.fut{opacity:.4}
+.gj-mem{padding:16px 18px;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 30%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.gj-mem p{font-family:var(--f-display);font-size:18px;color:var(--ink);margin-top:6px;line-height:1.4}
+.gj-day{display:flex;flex-direction:column;gap:6px}.gj-dh{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--text2);text-transform:uppercase;margin-top:4px}
+.gj-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.gj-item>span{color:#D97A95;flex:none;margin-top:2px;display:grid}.gj-item p{flex:1;min-width:0;font-size:14px;color:var(--ink);line-height:1.45}.gj-item button{color:var(--text2);opacity:.6;flex:none}.gj-item small{font-size:10.5px;color:var(--text2);flex:none;margin-top:3px}
 .vsoul .vsoul-w{font-family:var(--f-display);font-size:30px;color:var(--ink);margin-top:6px}
 .vsoul-hist{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.vsoul-hist span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--lav-soft);font-size:12.5px;font-weight:600;color:var(--ink)}.vsoul-hist small{font-size:10.5px;text-transform:uppercase;color:var(--lav-deep);letter-spacing:.05em}
 .vgrat-ok{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--fin-in)}
@@ -1585,7 +1600,7 @@ function allBadges(s=S){
    {g:'Öngondoskodás',id:'skin30',n:'Ragyogás',d:'30 nap teljes bőrápolás',tier:'rose',icon:'sparkle',v:skinFull,goal:30},
    {g:'Öngondoskodás',id:'sleep14',n:'Álomőrző',d:'14 alvásnapló-bejegyzés',tier:'sky',icon:'bed',v:Object.keys(s.sleep||{}).length,goal:14},
    {g:'Öngondoskodás',id:'cyc3',n:'Holdciklus',d:'3 rögzített ciklus',tier:'rose',icon:'cycle',v:((s.cycle||{}).starts||[]).length,goal:3},
-   {g:'Különleges',id:'vision10',n:'Álmodozó',d:'10 elem a Vision Boardon',tier:'peach',icon:'image',v:(s.vision||[]).length,goal:10},
+   {g:'Különleges',id:'vision10',n:'Álmodozó',d:'10 elem az Álomtábládon',tier:'peach',icon:'image',v:(s.vision||[]).length,goal:10},
    {g:'Különleges',id:'contacts5',n:'Szeretetháló',d:'5 fontos ember a kapcsolataid között',tier:'coral',icon:'heart',v:(s.contacts||[]).length,goal:5},
    {g:'Különleges',id:'therapy5',n:'Bátor szív',d:'5 terápiás jegyzet',tier:'lav',icon:'chat',v:((s.therapy||{}).sessions||[]).length,goal:5},
    {g:'Különleges',id:'grove',n:'Ligetőr',d:`Liget szint a Bloom Kertben (${LEVELS.find(l=>l[1]==='Liget')[0].toLocaleString('hu-HU')} szirom)`,tier:'arany',icon:'sprout',v:petals(s),goal:LEVELS.find(l=>l[1]==='Liget')[0],rare:true},
@@ -1606,8 +1621,8 @@ function allBadges(s=S){
    {g:'Öngondoskodás',id:'fit50',n:'Erőművész',d:'50 elvégzett edzés',tier:'coral',icon:'flame',v:fit,goal:50,rare:true},
    {g:'Öngondoskodás',id:'sleep30',n:'Pihentető hónap',d:'30 alvásnapló-bejegyzés',tier:'sky',icon:'bed',v:Object.keys(s.sleep||{}).length,goal:30},
    {g:'Öngondoskodás',id:'skin7',n:'Ragyogó hét',d:'7 nap teljes bőrápolás',tier:'rose',icon:'sparkle',v:skinFull,goal:7},
-   {g:'Különleges',id:'dream1',n:'Valóra vált álom',d:'Egy elért cél a Vision Boardon',tier:'peach',icon:'target',v:(s.vision||[]).filter(v=>v.done).length,goal:1},
-   {g:'Különleges',id:'vision20',n:'Álomtérkép',d:'20 elem a Vision Boardon',tier:'orchid',icon:'image',v:(s.vision||[]).length,goal:20,rare:true},
+   {g:'Különleges',id:'dream1',n:'Valóra vált álom',d:'Egy elért cél a Céljaid között',tier:'peach',icon:'target',v:(s.vision||[]).filter(v=>v.done).length,goal:1},
+   {g:'Különleges',id:'vision20',n:'Álomtérkép',d:'20 elem az Álomtábládon',tier:'orchid',icon:'image',v:(s.vision||[]).length,goal:20,rare:true},
    {g:'Különleges',id:'coll30',n:'Kertgyűjtő',d:'30 feloldott elem a Bloom Kertben',tier:'mint',icon:'leaf',v:unlocks(s).filter(u=>u.got&&u.c!=='Szezonális').length,goal:30},
    {g:'Különleges',id:'chal1',n:'Kihívó',d:'Egy teljesített kihívás',tier:'peach',icon:'target',v:((s.ch||{}).done||[]).length,goal:1},
    {g:'Különleges',id:'chal3',n:'Kihívás-bajnok',d:'3 teljesített kihívás',tier:'arany',icon:'medal',v:((s.ch||{}).done||[]).length,goal:3,rare:true},
@@ -1654,7 +1669,7 @@ function unlocks(s=S){
    {c:'Díszek',id:'stones',n:'Kőösvény',r:'k',d:'5 szokás a listádon',v:s.habits.length,g:5,col:'#ECE8E4'},
    {c:'Díszek',id:'bench',n:'Kerti pad',r:'r',d:'14 reggeli ráhangolódás',v:C,g:14,col:'#E8D9C8'},
    {c:'Díszek',id:'birdhouse',n:'Madárodú',r:'r',d:'5 fontos ember a kapcsolataid között',v:(s.contacts||[]).length,g:5,col:'#F2E6D8'},
-   {c:'Díszek',id:'chime',n:'Szélcsengő',r:'r',d:'7 elem a Vision Boardon',v:(s.vision||[]).length,g:7,col:'#E6DFFB'},
+   {c:'Díszek',id:'chime',n:'Szélcsengő',r:'r',d:'7 elem az Álomtábládon',v:(s.vision||[]).length,g:7,col:'#E6DFFB'},
    {c:'Díszek',id:'fairy',n:'Fényfüzér',r:'r',d:'30 reggeli ráhangolódás',v:C,g:30,col:'#FBEFC4'},
    {c:'Díszek',id:'swing',n:'Kerti hinta',r:'s',d:'20 elvégzett edzés',v:fit,g:20,col:'#F2E6D8'},
    {c:'Díszek',id:'pond',n:'Lótuszos tó',r:'s',d:'30 napos sorozat',v:L,g:30,col:'#D8E8F6'},
@@ -1713,7 +1728,7 @@ function unlocks(s=S){
    {c:'Élőlények',id:'duck',n:'Kiskacsák',r:'s',d:'90 hangulatbejegyzés (a tavon úsznak)',v:M,g:90,col:'#FBF3D6',fix:1},
    {c:'Élőlények',id:'owl',n:'Bölcs bagoly',r:'l',d:'100 esti reflexió',v:R,g:100,col:'#EFE4D8',fix:1},
    {c:'Élőlények',id:'deer',n:'Őzike',r:'l',d:'120 napos sorozat',v:L,g:120,col:'#F7E2C6',fix:1},
-   {c:'Díszek',id:'greenhouse',n:'Üvegház',r:'r',d:'20 elem a Vision Boardon',v:(s.vision||[]).length,g:20,col:'#E3F1EE',fix:1},
+   {c:'Díszek',id:'greenhouse',n:'Üvegház',r:'r',d:'20 elem az Álomtábládon',v:(s.vision||[]).length,g:20,col:'#E3F1EE',fix:1},
    {c:'Díszek',id:'beehive',n:'Méhkaptár',r:'s',d:'100 reggeli ráhangolódás',v:C,g:100,col:'#FBEFC4',fix:1},
    {c:'Díszek',id:'hammock',n:'Függőágy',r:'s',d:'50 elvégzett edzés',v:fit,g:50,col:'#F2E6D8',fix:1},
    {c:'Virágok',id:'redpoppy',n:'Vadpipacs',r:'k',d:'30 teljesítés',v:T,g:30,col:'#FBD3CF',fix:1},
@@ -1735,7 +1750,7 @@ function unlocks(s=S){
    {c:'Díszek',id:'mailbox',n:'Virágos postaláda',r:'r',d:'1 levél a jövőbeli önmagadnak',v:letterN,g:1,col:'#F7E2C6',fix:1},
    {c:'Díszek',id:'flowerbike',n:'Virágos bicikli',r:'r',d:'20 pénzügyi tétel rögzítve',v:finN,g:20,col:'#DCE8FA',fix:1},
    {c:'Díszek',id:'gazebo',n:'Kerti pavilon',r:'s',d:'250 teljesítés',v:T,g:250,col:'#F2E6D8',fix:1},
-   {c:'Díszek',id:'well',n:'Kívánságkút',r:'l',d:'3 valóra vált álom a Vision Boardon',v:dreamN,g:3,col:'#E3EEFB',fix:1},
+   {c:'Díszek',id:'well',n:'Kívánságkút',r:'l',d:'3 valóra vált cél',v:dreamN,g:3,col:'#E3EEFB',fix:1},
    {c:'Szezonális',id:'carnival',n:'Farsangi konfetti',r:'s',d:'Szezonális · január 6. – február',v:md>=106&&md<=229?1:0,g:1,col:'#F7D9E6'},
    {c:'Szezonális',id:'womensday',n:'Nőnapi tulipáncsokor',r:'s',d:'Szezonális · március 1–10.',v:md>=301&&md<=310?1:0,g:1,col:'#FBE0E8'},
    {c:'Szezonális',id:'mothersday',n:'Anyák napi szívek',r:'s',d:'Szezonális · május 1–10.',v:md>=501&&md<=510?1:0,g:1,col:'#FCE0D8'},
@@ -1959,9 +1974,9 @@ cycle(){
 me(){
   const lv=level(),b=allBadges().filter(x=>x.got).length;
   /* A menü csoportjai: mindennapok, célok és inspiráció, fejlődés, végül a beállítások */
-  const T2=[['chart','Statisztikák','#6FAE7B','stats',''],['cycle','Ciklusom','#9C86D6','cycle',(()=>{const c=S.cycleOn&&cycInfo();return c?`${PHASES[c.ph].n} · ${c.day}. nap`:'Kikapcsolva'})()],['image','Vision Board','#E39A6C','vision',`${S.vision.length} elem`],['target','Kihívások','#D9809A','challenges',chInfo()?`${chInfo().day}. nap`:''],['calendar','Heti visszatekintő','#9C86D6','review',''],['flame','Fókusz időzítő','#D3A55A','pomo',''],['home','Otthon','#6E9CCB','otthon',(()=>{const s=hmStats();return s.todayTot?`${s.today}/${s.todayTot} ma`:''})()],['gift','Születésnapok és fontos dátumok','#6FAE7B','dates',(()=>{const x=allDates().find(d=>d.n>=0);return x?`${esc(x.name)} · ${x.n===0?'ma':x.n===1?'holnap':x.n+' nap'}`:''})()],['medal','Jelvények','#D3A55A','badges',`${b} megszerezve`],['bell','Értesítések','#D9809A','notifs',''],['gear','Beállítások','#6E9CCB','settings','']];
+  const T2=[['chart','Statisztikák','#6FAE7B','stats',''],['cycle','Ciklusom','#9C86D6','cycle',(()=>{const c=S.cycleOn&&cycInfo();return c?`${PHASES[c.ph].n} · ${c.day}. nap`:'Kikapcsolva'})()],['sprout','Fejlődés','#E39A6C','vision',(()=>{const o=S.vision.filter(v=>vIsGoal(v)&&!v.done).length;return o?`${o} folyamatban lévő cél`:'Céljaim, megerősítések, hála'})()],['target','Kihívások','#D9809A','challenges',chInfo()?`${chInfo().day}. nap`:''],['calendar','Heti visszatekintő','#9C86D6','review',''],['flame','Fókusz időzítő','#D3A55A','pomo',''],['home','Otthon','#6E9CCB','otthon',(()=>{const s=hmStats();return s.todayTot?`${s.today}/${s.todayTot} ma`:''})()],['gift','Születésnapok és fontos dátumok','#6FAE7B','dates',(()=>{const x=allDates().find(d=>d.n>=0);return x?`${esc(x.name)} · ${x.n===0?'ma':x.n===1?'holnap':x.n+' nap'}`:''})()],['medal','Jelvények','#D3A55A','badges',`${b} megszerezve`],['bell','Értesítések','#D9809A','notifs',''],['gear','Beállítások','#6E9CCB','settings','']];
   return`<div class="top">${backBtn()}<h1 class="grow">Profilom</h1></div><section class="glass" style="padding:22px;display:flex;align-items:center;gap:16px"><span class="avatar" style="width:64px;height:64px;font-size:26px">${esc(S.name[0]||'B')}</span><div class="grow"><h1 style="font-size:24px">${esc(S.name)}</h1><div class="muted">${lv.name} szint · ${petals().toLocaleString('hu-HU')} szirom</div><div class="muted">Fő célod: ${esc(S.goal)}</div></div></section>
-  ${[['Mindennapok',['cycle','otthon','dates']],['Célok és inspiráció',['vision','challenges','pomo']],['Fejlődés',['stats','review','badges']],['Beállítások',['notifs','settings']]].map(([g,ids])=>`<div class="eyebrow">${g}</div><nav class="mlist" aria-label="${g}">${ids.map(id=>menuRow(T2.find(x=>x[3]===id))).join('')}</nav>`).join('')}`
+  ${[['Mindennapok',['cycle','otthon','dates']],['Célok és inspiráció',['vision','challenges','pomo']],['Eredmények',['stats','review','badges']],['Beállítások',['notifs','settings']]].map(([g,ids])=>`<div class="eyebrow">${g}</div><nav class="mlist" aria-label="${g}">${ids.map(id=>menuRow(T2.find(x=>x[3]===id))).join('')}</nav>`).join('')}`
 },
 journal(){
   const t=S.ui.jt;
@@ -2187,10 +2202,10 @@ function trackerDefs(){
    skin:['plant','Bőrápolás','#D9809A','skin',`${lg.am.length+lg.pm.length}/${S.skin.am.length+S.skin.pm.length} lépés`],
    contacts:['user','Születésnapok és kapcsolatok','#6FAE7B','contacts',nb?`${esc(nb.name)} · ${nb.n===0?'ma':nb.n+' nap'}`:''],
    focus:['target','Napi fókusz','#D3A55A','act:openCheckin',ci?esc(ci.goal):'Állítsd be'],
-   vision:['image','Célok és Vision Board','#E39A6C','vision',`${S.vision.length} elem`],
+   vision:['sprout','Fejlődés: célok és megerősítések','#E39A6C','vision',`${S.vision.filter(v=>vIsGoal(v)&&!v.done).length} cél`],
    mood:['smile','Hangulatkövető','#6FAE7B','journal',S.moods[TODAY]?MOODS[S.moods[TODAY].m].e+' '+MOODS[S.moods[TODAY].m].n:''],
    meditation:['lotus','Meditáció','#D3A55A','meditation',medw?`${medw} perc a héten`:''],
-   gratitude:['heart','Hála napló','#D9809A','jt:am',`${Object.keys(S.checkins).length} bejegyzés`],
+   gratitude:['heart','Hála napló','#D9809A','act:openGrat',`${vGratAll().length} bejegyzés`],
    diary:['pen','Naplóírás','#9C86D6','jt:pm',S.reflections[TODAY]?'Ma már írtál':''],
    therapy:['chat','Terápia','#9C86D6','therapy',S.therapy.next&&dayDiff(S.therapy.next,TODAY)>=0?fmt(S.therapy.next,{month:'short',day:'numeric'}):''],
    breath:['drop','Légzőgyakorlatok','#6E9CCB','act:openBreath','3 technika']}}
@@ -2495,7 +2510,7 @@ function checkBadges(){const nb=allBadges().find(b=>b.got&&!S.seen.includes(b.id
 function initDrag(){const vb=$('#vb');if(!vb)return;let el=null;
   vb.querySelectorAll('.grip').forEach(g=>g.addEventListener('pointerdown',e=>{el=g.closest('.vc');el.classList.add('dragging');g.setPointerCapture(e.pointerId);e.preventDefault()}));
   vb.addEventListener('pointermove',e=>{if(!el)return;const t=document.elementFromPoint(e.clientX,e.clientY);const over=t&&t.closest('.vc[data-id]');if(over&&over!==el){const r=over.getBoundingClientRect();const after=(e.clientY-r.top)/r.height>.5||(e.clientX-r.left)/r.width>.5;vb.insertBefore(el,after?over.nextSibling:over)}});
-  const end=()=>{if(!el)return;el.classList.remove('dragging');el=null;const ids=[...vb.querySelectorAll('.vc[data-id]')].map(x=>x.dataset.id);const rest=S.vision.filter(v=>!ids.includes(v.id));S.vision=[...ids.map(id=>S.vision.find(v=>v.id===id)),...rest];save();toast('Vision Board átrendezve')};
+  const end=()=>{if(!el)return;el.classList.remove('dragging');el=null;const ids=[...vb.querySelectorAll('.vc[data-id]')].map(x=>x.dataset.id);const rest=S.vision.filter(v=>!ids.includes(v.id));S.vision=[...ids.map(id=>S.vision.find(v=>v.id===id)),...rest];save();toast('Álomtábla átrendezve')};
   vb.addEventListener('pointerup',end);vb.addEventListener('pointercancel',end)}
 
 /* ───────── Életvirág: 8 szirom, 8 életterület ───────── */
@@ -2602,7 +2617,7 @@ function renderOb(dir){
   const s=ob.step,N=OB_ORDER.length,pos=OB_ORDER.indexOf(s)+1;let b='',cta='Tovább',ok=true,skip=false,sec='';
   const H=(eb,t,l)=>`<div class="eyebrow">${eb}</div><h1>${t}</h1>${l?`<p class="lead">${l}</p>`:''}`;
   const freq=t=>freqLabel(t).toLowerCase();
-  if(s===0){b=`<div class="ob-hero"><div class="logo-big">${LOTUS('ob')}</div><div class="brand-wm">BLOOMSETTE</div><div class="brand-tag"><i></i>Virágozz minden nap.<i></i></div><h1>Üdvözlünk a Bloomsette világában</h1><p class="lead">Egy nyugodt hely, ahol a kis szokásokból virágzó élet lesz. Két perc, és együtt megtervezzük a te utadat.</p><div class="ob-pills">${[['check','Szokások'],['smile','Hangulatnapló'],['cycle','Ciklus'],['wallet','Pénzügyek'],['home','Otthon'],['image','Vision Board'],['target','Kihívások'],['sprout','Bloom Kert']].map(([i,n])=>`<span>${ic(i,14)} ${n}</span>`).join('')}</div></div>`;cta='Kezdjük el'}
+  if(s===0){b=`<div class="ob-hero"><div class="logo-big">${LOTUS('ob')}</div><div class="brand-wm">BLOOMSETTE</div><div class="brand-tag"><i></i>Virágozz minden nap.<i></i></div><h1>Üdvözlünk a Bloomsette világában</h1><p class="lead">Egy nyugodt hely, ahol a kis szokásokból virágzó élet lesz. Két perc, és együtt megtervezzük a te utadat.</p><div class="ob-pills">${[['check','Szokások'],['smile','Hangulatnapló'],['cycle','Ciklus'],['wallet','Pénzügyek'],['home','Otthon'],['target','Fejlődés'],['target','Kihívások'],['sprout','Bloom Kert']].map(([i,n])=>`<span>${ic(i,14)} ${n}</span>`).join('')}</div></div>`;cta='Kezdjük el'}
   /* Bemutató lépés: az app elmondja, milyen életterületek vannak benne; választani nem kell, a további lépések mind a nyolcból ajánlanak */
   if(s===1){const card=a=>`<div class="area info" style="--ac:${a.c}"><span class="tile">${ic(a.i,20)}</span><b>${a.n}</b><small>${a.d}</small></div>`;
     const feat=(icn,c,t,d)=>`<div class="li"><span class="tile" style="width:38px;height:38px;border-radius:13px;display:grid;place-items:center;flex:none;background:${c};color:var(--on-pastel)">${ic(icn,17)}</span><div class="grow"><b style="color:var(--ink)">${t}</b><div class="muted">${d}</div></div></div>`;
@@ -2616,7 +2631,7 @@ function renderOb(dir){
     ['gift','#F5D3DC','Születésnapok és fontos dátumok','Születésnapok, évfordulók és más fontos napok egy helyen. A közelgő dátumokra a kezdőlap is figyelmeztet.',['Születésnapok','Évfordulók','Jelzés a kezdőlapon'],'Profilom · Születésnapok és fontos dátumok']])}
   if(s===3){b=H('Inspiráció','Álmodj nagyot, haladj lépésenként','Tűzz ki álmokat, és tegyél értük minden nap egy keveset. Ebben két eszköz kísér végig.')+feats([
     ['target','#FFD6C2','Kihívások',`${CHALLENGES.length} tematikus kihívás, például jobb alvás vagy több önbizalom. Minden napra kapsz egy kis feladatot, és látod, hol tartasz.`,['Tematikus kihívások','Napi feladatok','Haladásjelző'],'Profilom · Kihívások'],
-    ['image','#CBB7F7','Vision Board','Gyűjtsd össze az álmaidat képekkel és idézetekkel, írd le a céljaidat, és erősítsd magad napi pozitív megerősítésekkel.',['Tábla','Célok','Megerősítések','Háttérkép a telefonodra'],'Profilom · Vision Board']])}
+    ['sprout','#CBB7F7','Fejlődés','Tűzd ki a céljaidat és bontsd kis lépésekre, erősítsd magad napi megerősítésekkel, és vezess hála naplót.',['Céljaim','Megerősítések','Hála napló','Álomtábla'],'Profilom · Fejlődés']])}
   if(s===4){if(!ob.lfs)ob.lfs=petalOf(ob.areas[0])||AREAS[0].id;b=H('Életvirág','Ismerd meg az Életvirágodat','Nyolc szirom, nyolc életterület. Koppints egy sziromra, és értékeld 1-től 10-ig, most hol tartasz.')+`<div class="lf-wrap">${lifeFlowerSVG(ob.life,ob.lfs,ob.lfAnim)}</div>${lfPanel(ob.lfs,ob.life)}`;ob.lfAnim=false;cta='Ez az én virágom'}
   if(s===5){b=H('Bloom Kert','Ez a te Bloom Kerted','Minden teljesített szokás egy új virágot növeszt. A kerted veled együtt fejlődik, és soha nem hervad el.')+`<div class="ob-garden">${demoGarden()}</div><div class="tips">${[['check','mint','Kipipálsz egy szokást,','és kinyílik egy virág. +5 szirom.'],['flame','peach','Sorozatot építesz,','és ritka növények költöznek a kertedbe.'],['star','gold','Különleges eredményeket érsz el,','és fák, tó, szezonális díszek jelennek meg.']].map(([i,c,t,d],k)=>`<div class="tip ob-tip" style="animation-delay:${(1.6+k*.18).toFixed(2)}s"><span class="ic" style="background:var(--${c})">${ic(i,18)}</span><p><b style="color:var(--ink)">${t}</b> ${d}</p></div>`).join('')}</div>`;cta='Csodás, tovább'}
   if(s===6){skip=true;b=H('Ciklus','Kövessük együtt a ciklusodat?','A tested ritmusa hat az energiádra és a hangulatodra. Fázisonként személyre szabott tippeket adunk.')+`<div class="ob-phases">${Object.values(PHASES).map(p=>`<span style="background:${p.c}">${p.n.split(' ')[0]}</span>`).join('')}</div><button class="opt ${ob.cycle?'on':''}" data-a="obCycle" role="switch" aria-checked="${ob.cycle}"><span class="tile" style="background:var(--rose)">${ic('cycle',18)}</span><div class="grow"><b>Cikluskövetés</b><div class="muted">Titkosítva, csak az eszközödön tárolva</div></div><span class="switch ${ob.cycle?'on':''}" aria-hidden="true"></span></button>${ob.cycle?`<div class="field"><label for="obl">Utolsó menstruációd első napja</label><input class="inp" type="date" id="obl" value="${ob.last||keyOf(addDays(now(),-14))}" max="${TODAY}"></div><div class="row" style="margin-top:14px"><span class="grow muted">Átlagos ciklushossz</span><div class="stepper"><button data-a="obClen" data-v="-1" aria-label="Rövidebb">−</button><b>${ob.clen}</b><button data-a="obClen" data-v="1" aria-label="Hosszabb">+</button></div><span class="muted">nap</span></div>`:''}`;cta=ob.cycle?'Bekapcsolom':'Tovább nélküle'}
@@ -2676,7 +2691,7 @@ const A={
   if(was)S.log[k]=S.log[k].filter(x=>x!==id);else{S.log[k].push(id);S.lastBloom=Date.now()}save();render(true);
   if(!was){const c=view.querySelector(`.habit[data-h="${id}"] .chk`);if(c){c.classList.add('burst')}const all=todays().filter(h=>!isT(h)).every(h=>isDone(h,k));
    if(all&&!before){setTimeout(()=>{petalsFall(40);toast('Minden mai szokásod kész. Virágzol! 🌸')},400)}else toast(['+5 szirom · új virág nyílt','Szép volt! +5 szirom','Egy lépéssel közelebb +5 szirom'][Math.floor(Math.random()*3)]);checkBadges()}},
- quick(){if(S.ui.tab==='money'&&!S.ui.sub){const ty=S.ui.fv==='tx'&&['in','out'].includes(S.ui.ftp)?S.ui.ftp:'';A.addTx(ty?{dataset:{t:ty,lock:'1'}}:null);return}openSheet(`<h2>Gyors hozzáadás</h2><div class="opts" style="margin-top:14px">${[['plus','Új szokás','editHabit','lav'],['smile','Hangulat rögzítése','openCheckin','peach'],['moon','Esti reflexió','openReflect','sky'],['image','Vision Board elem','addVision','rose'],['wallet','Kiadás rögzítése','addTx','mint']].map(([i,n,a,c])=>`<button class="opt" data-a="${a}"><span class="tile" style="background:${COLORS[c]}">${ic(i,18)}</span><b>${n}</b></button>`).join('')}</div>`)},
+ quick(){if(S.ui.tab==='money'&&!S.ui.sub){const ty=S.ui.fv==='tx'&&['in','out'].includes(S.ui.ftp)?S.ui.ftp:'';A.addTx(ty?{dataset:{t:ty,lock:'1'}}:null);return}openSheet(`<h2>Gyors hozzáadás</h2><div class="opts" style="margin-top:14px">${[['plus','Új szokás','editHabit','lav'],['smile','Hangulat rögzítése','openCheckin','peach'],['moon','Esti reflexió','openReflect','sky'],['target','Új cél','addVisionGoal','rose'],['heart','Hála napló','openGrat','peach'],['wallet','Kiadás rögzítése','addTx','mint']].map(([i,n,a,c])=>`<button class="opt" data-a="${a}"><span class="tile" style="background:${COLORS[c]}">${ic(i,18)}</span><b>${n}</b></button>`).join('')}</div>`)},
  closeSheet(){closeSheet()},
  editHabit(el){const h=el.dataset.id&&S.habits.find(x=>x.id===el.dataset.id);draft=h?JSON.parse(JSON.stringify(h)):{name:'',icon:'lotus',color:'lav',cat:'Nyugalom',area:el.dataset.area||'soul',freq:'daily',days:[0,1,2,3,4,5,6],target:3,note:''};habitSheet()},
  tpl(el){const t=TEMPLATES.find(x=>x.name===el.dataset.n);draft={...draft,...JSON.parse(JSON.stringify(t)),days:t.days||[0,1,2,3,4,5,6],target:t.target||3};habitSheet()},
@@ -2870,7 +2885,7 @@ const VIDEAS=[
  ['dream','Megtanulok folyékonyan olaszul','Tanulás'],
  ['dream','Részt veszek egy csendes elvonuláson','Lelki béke'],
  ['reminder','Mosolyogj a tükörbe, és mondj magadnak valami kedveset','Önszeretet','07:30'],
- ['reminder','Nézd meg a Vision Boardodat, és képzeld el, hogy már a tiéd','Lelki béke','21:00']];
+ ['reminder','Nézd meg az Álomtábládat, és képzeld el, hogy már a tiéd','Lelki béke','21:00']];
 const vcol=c=>(VCATS.find(x=>x[0]===c)||['',`#E6DFFB`])[1];
 const vWhen=v=>/^\d{1,2}:\d\d$/.test(v.when||'')?`Minden nap ${v.when}`:(v.when||'Minden reggel');
 const vIsGoal=v=>v.type==='goal'||v.type==='dream';
@@ -2898,47 +2913,68 @@ function vCard(v,i){
   return`<article class="vc ${t} ${size} ${night?'night':''} ${v.done?'done':''} ${v.fav?'fav':''}" data-id="${v.id}" data-i="${Math.min(i,12)}" data-a="vopen" role="button" tabindex="0" aria-label="${VT[t].n}: ${esc(v.text)}" style="background:${t==='img'?'#CBB7F7':vbgCss(bgk)}">${v.img?`<img src="${v.img}" alt="">`:''}<i class="vshine" aria-hidden="true"></i>
    <div class="tools"><span class="vtag"><span class="cdot" style="background:${vcol(v.cat)};margin:0;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)"></span>${esc(v.cat||VT[t].n)}</span><span class="row" style="gap:2px">${heartBtn(v)}<button class="grip" aria-label="Áthelyezés">${ic('grip',16)}</button></span></div>${body}</article>`}
 function visionView(){
-  const M=vMeta(),mode=S.ui.vv==='ideas'?'affirm':(S.ui.vv||'board'),yr=now().getFullYear(),goals=S.vision.filter(vIsGoal),ach=goals.filter(v=>v.done).length,favs=S.vision.filter(v=>v.fav).length;
+  const M=vMeta(),mode=['affirm','grat'].includes(S.ui.vv)?S.ui.vv:'goals',yr=now().getFullYear(),goals=S.vision.filter(vIsGoal),ach=goals.filter(v=>v.done).length,favs=S.vision.filter(v=>v.fav).length;
   const gp=goals.length?Math.round(goals.reduce((a,v)=>a+vProg(v),0)/goals.length):0;
-  const head=`<div class="top"><button class="iconbtn" data-a="back" aria-label="Vissza">${ic('back')}</button><h1 class="grow vtitle">Vision Board</h1><button class="iconbtn" data-a="addVision" aria-label="Új elem">${ic('plus')}</button></div>
+  const head=`<div class="top"><button class="iconbtn" data-a="back" aria-label="Vissza">${ic('back')}</button><h1 class="grow vtitle">Fejlődés</h1>${mode==='grat'?'':`<button class="iconbtn" data-a="addVision" ${mode==='goals'?'data-t="goal"':'data-t="affirm"'} aria-label="${mode==='goals'?'Új cél':'Új megerősítés'}">${ic('plus')}</button>`}</div>
   <div class="card vhero" data-a="vword" role="button" tabindex="0" aria-label="Az év szavának szerkesztése"><span class="vh-aur" aria-hidden="true"></span><span class="vh-sp" aria-hidden="true">${[...Array(9)].map((_,i)=>`<i style="--x:${(i*37+11)%96}%;--y:${(i*53+7)%88}%;--d:${(i%5)*.7}s"></i>`).join('')}</span><div class="eyebrow">${yr} · Az én évem</div><h2 class="vword ${M.word?'shim':'ph'}">${M.word?esc(M.word):'Válaszd ki az év szavát'}</h2><p class="muted">${M.intent?esc(M.intent):'Egyetlen szó és egy szándék, ami egész évben vezet. Koppints ide.'}</p>
    ${vMonth().word?`<div class="vmonth">${fmt(TODAY,{month:'long'})} szava: <b>${esc(vMonth().word)}</b></div>`:''}
    <div class="vstats"><div><b>${S.vision.length}</b><small>elem</small></div><div><b>${ach}/${goals.length}</b><small>cél elérve</small></div><div><b>${favs}</b><small>kedvenc</small></div></div>
    <div class="bar" title="Célok átlagos haladása"><i style="width:${gp}%"></i></div></div>
   <div class="vacts ${S.vision.length?'':'one'}">${S.vision.length?`<button class="vact" data-a="vposter">${ic('image')}<span><b>Háttérkép</b><small>Mentsd el a telefonodra</small></span></button>`:''}<button class="vact ${now().getMonth()===11?'play':''}" data-a="vyear">${ic('star')}<span><b>Éves visszatekintő</b><small>${yr} összefoglalója</small></span></button></div>
-  <div class="seg vseg">${[['board','Tábla'],['goals','Célok'],['affirm','Megerősítések'],['soul','Szándékok']].map(([v,n])=>`<button class="${mode===v?'on':''}" data-a="vview" data-v="${v}">${n}</button>`).join('')}</div>`;
+  <div class="seg vseg">${[['goals','Céljaim'],['affirm','Megerősítések'],['grat','Hála napló']].map(([v,n])=>`<button class="${mode===v?'on':''}" data-a="vview" data-v="${v}">${n}</button>`).join('')}</div>`;
   if(mode==='goals'){
     const row=v=>{const p=vProg(v),st=v.steps||[],due=vDue(v);return`<button class="vrow ${v.done?'done':''}" data-a="vopen" data-id="${v.id}"><span class="tile" style="background:${vcol(v.cat)}">${ic(v.done?'check':VT[v.type].i,20)}</span><span class="grow"><b>${esc(v.text)}</b>${v.done?`<small>Elérve${v.doneAt?' · '+fmt(v.doneAt,{year:'numeric',month:'short',day:'numeric'}):''}</small>`:`<span class="bar" style="height:6px"><i style="width:${p}%"></i></span><small>${[VT[v.type].n,esc(v.cat||''),st.length?`${st.filter(x=>x.d).length}/${st.length} lépés`:'',vHabits(v).length?`${vHabits(v).length} szokás`:'',due].filter(Boolean).join(' · ')}</small>`}</span>${v.done?'':`<span class="pct">${p}%</span>`}</button>`};
     const open=goals.filter(v=>!v.done).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')),done=goals.filter(v=>v.done);
     return`${head}${goals.length?`${open.length?`<div class="vsec">Folyamatban · ${open.length}</div><div class="vlist">${open.map(row).join('')}</div>`:''}${done.length?`<div class="vsec">✨ Valóra vált álmaim · ${done.length}</div><div class="vlist vdream">${done.slice().sort((a,b)=>(b.doneAt||'').localeCompare(a.doneAt||'')).map(row).join('')}</div>`:''}`:`<div class="card empty-note">Még nincs célod vagy bakancslistás álmod. Adj hozzá egyet, és bontsd kis lépésekre.</div>`}
-    <button class="btn ghost" data-a="addVision" data-t="goal">${ic('plus',16)} Új cél</button>`}
+    <button class="btn ghost" data-a="addVision" data-t="goal">${ic('plus',16)} Új cél</button>
+    ${vMonthCard()}
+    <div class="sec-h"><h2>Álomtáblám</h2><button class="link" data-a="addVision">+ Új elem</button></div>
+    <p class="muted" style="margin-top:-6px">Képek, idézetek és álmok, amelyek emlékeztetnek arra, merre tartasz.</p>
+    ${vBoard()}
+    ${vLetters()}`}
   if(mode==='affirm')return head+vAffirm();
-  if(mode==='soul')return head+vSoul();
-  const f=S.ui.vf||'Mind',items=vFiltered(),cats=VCATS.map(c=>c[0]).filter(c=>S.vision.some(v=>v.cat===c));
-  const gr=vGratAll(),g0=gr.length?gr[Math.floor((now()-new Date(now().getFullYear(),0,0))/864e5)%gr.length]:null,grp=!!S.ui.vgrp;
+  return head+vGratJournal()}
+/* Álomtábla: a képek, idézetek, álmok kártyái, szűrővel és területenkénti csoportosítással */
+function vBoard(){const f=S.ui.vf||'Mind',items=vFiltered(),cats=VCATS.map(c=>c[0]).filter(c=>S.vision.some(v=>v.cat===c)),grp=!!S.ui.vgrp;
   const groups=grp?[...VCATS.map(c=>c[0]),''].map(c=>[c,items.filter(v=>(v.cat||'')===c||(!c&&!VCATS.some(x=>x[0]===v.cat)))]).filter(([,l])=>l.length):[];
-  return`${head}${g0?`<button class="vgrat" data-a="vview" data-v="soul"><span>${ic('heart',16)}</span><p><small>Hálás vagyok · ${fmt(g0.k,{month:'long',day:'numeric'})}</small>${esc(g0.t)}</p></button>`:''}
-  <div class="chips"><button class="chip ${grp?'on':''}" data-a="vgrp" aria-pressed="${grp}">${ic('chart',14)} Területenként</button>${['Mind','Kedvencek',...cats].map(c=>`<button class="chip ${f===c?'on':''}" data-a="vf" data-v="${c}">${c==='Mind'||c==='Kedvencek'?'':`<span class="cdot" style="background:${vcol(c)}"></span>`}${c}</button>`).join('')}</div>
+  return`<div class="chips"><button class="chip ${grp?'on':''}" data-a="vgrp" aria-pressed="${grp}">${ic('chart',14)} Területenként</button>${['Mind','Kedvencek',...cats].map(c=>`<button class="chip ${f===c?'on':''}" data-a="vf" data-v="${c}">${c==='Mind'||c==='Kedvencek'?'':`<span class="cdot" style="background:${vcol(c)}"></span>`}${c}</button>`).join('')}</div>
   ${grp?groups.map(([c,l])=>`<div class="vgrp-h"><span class="cdot" style="background:${c?vcol(c):'#E6DFFB'}"></span>${c||'Egyéb'}<small>${l.length} elem</small></div><div class="vb vgrp">${l.map(vCard).join('')}</div>`).join('')+`<button class="btn ghost" data-a="addVision">${ic('plus',16)} Új elem</button>`
   :`<p class="muted">Koppints egy kártyára a részletekért, vagy rendezd át őket a jobb felső sarokban lévő fogantyúval.</p>
   <div class="vb" id="vb">${items.map(vCard).join('')}
    <button class="vc empty" data-a="addVision">${ic('plus',26)}<b>Új elem</b><small>kép, idézet, megerősítés, cél, álom vagy emlékeztető</small></button></div>`}`}
-/* Szándékok fül: a hónap szándéka, hála-sarok, levél a jövőbeli önmagadnak */
-function vSoul(){const mk=vMonthKey(),mo=vMonth(),ms=Object.entries(vMeta().months||{}).filter(([k,x])=>k!==mk&&x.word).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,6);
-  const gr=vGratAll(),todayG=(S.grat||[]).filter(g=>g.date===TODAY),L=(S.vletters||[]).slice().sort((a,b)=>a.open.localeCompare(b.open));
+/* A hónap szándéka kártya */
+function vMonthCard(){const mk=vMonthKey(),mo=vMonth(),ms=Object.entries(vMeta().months||{}).filter(([k,x])=>k!==mk&&x.word).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,6);
   return`<section class="card vsoul"><div class="eyebrow">${fmt(TODAY,{year:'numeric',month:'long'})} · A hónap szándéka</div>
    ${mo.word?`<h3 class="vsoul-w">${esc(mo.word)}</h3>${mo.intent?`<p class="muted">${esc(mo.intent)}</p>`:''}`:`<p class="muted" style="margin-top:6px">Válassz egy szót, ami ebben a hónapban vezet. Kisebb lépés, mint az év szava, és minden hónapban újrakezdheted.</p>`}
    <button class="btn ${mo.word?'ghost':''}" style="margin-top:12px" data-a="vmonthEdit">${mo.word?'Módosítás':`${ic('sparkle',16)} A hónap szava`}</button>
-   ${ms.length?`<div class="vsoul-hist">${ms.map(([k,x])=>`<span><small>${fmt(k+'-01',{month:'short'}).replace('.','')}</small>${esc(x.word)}</span>`).join('')}</div>`:''}</section>
-  <div class="vsec">Hála-sarok</div>
-  <section class="card vgrat-box"><p class="muted">Minden nap egy mondat arról, amiért hálás vagy. A táblán is megjelenik egy-egy közülük.</p>
-   <div class="row" style="gap:8px;margin-top:10px"><input class="inp grow" id="vgi" maxlength="120" placeholder="Ma hálás vagyok, mert…" aria-label="Mai hála"><button class="btn" data-a="vgratAdd" style="padding:12px 16px" aria-label="Hozzáadás">${ic('plus',16)}</button></div>
-   ${todayG.length?`<p class="vgrat-ok">${ic('check',14)} Ma már ${todayG.length} dologért adtál hálát</p>`:''}
-   ${gr.length?`<div class="vgrat-list">${gr.slice(0,8).map(g=>`<div><small>${fmt(g.k,{month:'short',day:'numeric'})}</small><span>${esc(g.t)}</span>${g.id?`<button data-a="vgratDel" data-id="${g.id}" aria-label="Törlés">${ic('close',12)}</button>`:''}</div>`).join('')}</div>${gr.length>8?`<p class="muted" style="font-size:12px;margin-top:8px">és még ${gr.length-8} korábbi bejegyzés</p>`:''}`:''}</section>
-  <div class="vsec">Levél a jövőbeli önmagadnak</div>
+   ${ms.length?`<div class="vsoul-hist">${ms.map(([k,x])=>`<span><small>${fmt(k+'-01',{month:'short'}).replace('.','')}</small>${esc(x.word)}</span>`).join('')}</div>`:''}</section>`}
+/* Levél a jövőbeli önmagadnak */
+function vLetters(){const L=(S.vletters||[]).slice().sort((a,b)=>a.open.localeCompare(b.open));
+  return`<div class="sec-h"><h2>Levél a jövőbeli önmagadnak</h2></div>
   <section class="card"><p class="muted">Írj magadnak most, és a Bloomsette a választott napon „felbontja” neked.</p>
    ${L.length?`<div class="vletters">${L.map(l=>{const n=dayDiff(l.open,TODAY),can=n<=0;return`<div class="vletter-row"><button class="vletter ${can?'ready':''} ${l.opened?'opened':''}" data-a="vletterOpen" data-id="${l.id}"><span class="vl-ic">${can?'💌':'🔒'}</span><span class="grow"><b>${can?(l.opened?'Felbontott levél':'Felbontható levél!'):'Lepecsételt levél'}</b><small>Írva: ${fmt(l.written,{year:'numeric',month:'short',day:'numeric'})} · ${can?`felbontható ${fmt(l.open,{month:'short',day:'numeric'})} óta`:`${fmt(l.open,{year:'numeric',month:'short',day:'numeric'})} · még ${n} nap`}</small></span></button><button class="vletter-x" data-a="vletterDelRow" data-id="${l.id}" aria-label="Levél törlése">${ic('trash',16)}</button></div>`}).join('')}</div>`:''}
    <button class="btn ${L.length?'ghost':''} block" style="margin-top:12px" data-a="vletterNew">${ic('pen',16)} Új levél írása</button></section>`}
+/* ───── Hála napló: napi hála, kérdés, sorozat, havi naptár, emlék a múltból ───── */
+const GRAT_PROMPTS=['Ki tett ma valami kedveset érted?','Milyen apró öröm ért ma?','Miért vagy hálás a testednek ma?','Melyik pillanatban érezted ma magad biztonságban?','Mi az, ami ma könnyebben ment, mint vártad?','Kinek vagy hálás, hogy az életed része?','Milyen illatra, ízre vagy hangra emlékszel szívesen a mai napból?','Mit tanultál ma, amiért hálás vagy?','Mi szépet láttál ma a természetben?','Milyen kényelemért vagy hálás az otthonodban?','Mi az, amit ma magadért tettél?','Melyik beszélgetés melengette meg ma a szíved?','Mire vagy büszke ma, ha csak egy kicsit is?','Mi volt ma vicces vagy mosolyogtató?','Milyen lehetőségért vagy hálás most?','Mi az, ami ma nehéz volt, de tanított valamire?','Milyen képességedért vagy hálás?','Melyik emléked tölt el ma hálával?','Ki inspirált téged mostanában?','Mi az, amit természetesnek veszel, pedig ajándék?'];
+function vGratJournal(){const all=vGratAll(),own=S.grat||[],todayL=own.filter(g=>g.date===TODAY),days=new Set(all.map(g=>g.k)),di=Math.floor((now()-new Date(now().getFullYear(),0,0))/864e5);
+  const prompt=GRAT_PROMPTS[(di+(S.ui.gp||0))%GRAT_PROMPTS.length];
+  let streak=0;{let d=now();if(!days.has(keyOf(d)))d=addDays(d,-1);while(days.has(keyOf(d))){streak++;d=addDays(d,-1)}}
+  const y=now().getFullYear(),m=now().getMonth(),first=new Date(y,m,1),dim=new Date(y,m+1,0).getDate(),off=wd(first),mDays=[...days].filter(k=>k.startsWith(TODAY.slice(0,7))).length;
+  const old=all.filter(g=>dayDiff(TODAY,g.k)>=7),mem=old.length?old[di%old.length]:null;
+  const byDay={};all.forEach(g=>(byDay[g.k]=byDay[g.k]||[]).push(g));const dayKeys=Object.keys(byDay).sort().reverse().slice(0,21);
+  return`<section class="card gj-today"><div class="eyebrow">${fmt(TODAY,{month:'long',day:'numeric',weekday:'long'})}</div><h3>Miért vagy ma hálás?</h3>
+   <button class="gj-prompt" data-a="gjPrompt" title="Másik kérdés"><span>${ic('sparkle',14)}</span>${esc(prompt)}<small>${ic('undo',12)}</small></button>
+   ${todayL.length?`<ol class="gj-list">${todayL.map(g=>`<li><span>${esc(g.t)}</span><button data-a="vgratDel" data-id="${g.id}" aria-label="Törlés">${ic('close',12)}</button></li>`).join('')}</ol>`:''}
+   <div class="row" style="gap:8px;margin-top:10px"><input class="inp grow" id="vgi" maxlength="160" placeholder="${todayL.length?'Még valami, amiért hálás vagy…':'Ma hálás vagyok, mert…'}" aria-label="Mai hála"><button class="btn" data-a="vgratAdd" style="padding:12px 16px" aria-label="Hozzáadás">${ic('plus',16)}</button></div>
+   <p class="gj-hint">${todayL.length>=3?`${ic('check',13)} Ma már ${todayL.length} dologért adtál hálát. Gyönyörű.`:`Tipp: írj ${3-todayL.length===3?'három':3-todayL.length===2?'még két':'még egy'} dolgot, akár egészen aprókat is.`}</p></section>
+  <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><b>${streak}</b><small>napos sorozat</small></div><div class="kpi"><b>${mDays}</b><small>nap ebben a hónapban</small></div><div class="kpi"><b>${all.length}</b><small>bejegyzés összesen</small></div></div>
+  <section class="card"><div class="row" style="justify-content:space-between"><b style="color:var(--ink)">${fmt(TODAY,{year:'numeric',month:'long'})}</b><span class="muted" style="font-size:12px">${mDays}/${now().getDate()} nap</span></div>
+   <div class="gj-cal">${['H','K','Sz','Cs','P','Sz','V'].map(d=>`<b>${d}</b>`).join('')}${'<i></i>'.repeat(off)}${[...Array(dim)].map((_,i)=>{const k=keyOf(new Date(y,m,i+1)),has=days.has(k),fut=k>TODAY;return`<span class="${has?'on':''} ${k===TODAY?'td':''} ${fut?'fut':''}">${has?ic('heart',12):i+1}</span>`}).join('')}</div></section>
+  ${mem?`<section class="gj-mem"><div class="eyebrow">Egy emlék · ${fmt(mem.k,{year:'numeric',month:'long',day:'numeric'})}</div><p>„${esc(mem.t)}”</p></section>`:''}
+  <div class="sec-h"><h2>Napló</h2><span class="muted">${all.length} bejegyzés</span></div>
+  ${dayKeys.length?dayKeys.map(k=>`<div class="gj-day"><div class="gj-dh">${k===TODAY?'Ma':fmt(k,{month:'long',day:'numeric',weekday:'long'})}</div>${byDay[k].map(g=>`<div class="gj-item"><span>${ic('heart',13)}</span><p>${esc(g.t)}</p>${g.id?`<button data-a="vgratDel" data-id="${g.id}" aria-label="Törlés">${ic('close',12)}</button>`:'<small>ráhangolódás</small>'}</div>`).join('')}</div>`).join('')
+   :`<div class="card empty-note">Még üres a hála naplód. Kezdd egyetlen mondattal: mi volt ma jó?</div>`}
+  ${Object.keys(byDay).length>21?`<p class="muted" style="text-align:center;font-size:12px">A korábbi bejegyzések az éves visszatekintőben is megjelennek.</p>`:''}`}
 function vLetterSheet(){const d=draft;const yEnd=`${now().getFullYear()}-12-31`;
   const opts=[['1 hónap múlva',keyOf(addDays(now(),30))],['3 hónap múlva',keyOf(addDays(now(),91))],['Fél év múlva',keyOf(addDays(now(),182))],['Az év végén',yEnd>TODAY?yEnd:`${now().getFullYear()+1}-12-31`],['1 év múlva',keyOf(addDays(now(),365))]];
   openSheet(`<h2>Levél a jövőbeli önmagadnak</h2><p class="muted">Mit szeretnél üzenni annak, aki leszel? Mire vagy most büszke, mitől félsz, miben reménykedsz?</p>
@@ -2992,7 +3028,7 @@ function vDetail(v){const t=v.type,s=v.steps||[],hs=vHabits(v),p=vProg(v);
    <div class="btns"><button class="btn ${v.done?'ghost':''}" data-a="vdone" data-id="${v.id}">${v.done?'Visszaállítás folyamatban lévőre':'Elértem! 🎉'}</button></div>`:''}
   <div class="btns" style="margin-top:${vIsGoal(v)?10:22}px"><button class="btn ghost" data-a="vedit" data-id="${v.id}">${ic('pen',16)} Szerkesztés</button><button class="btn ghost" data-a="vdel" data-id="${v.id}">${ic('trash',16)} Törlés</button></div>`)}
 function vRead(){const g=id=>document.getElementById(id);[['vt','text'],['vn','note'],['vd','due'],['vw','when'],['vs','stepsTxt']].forEach(([id,k])=>{if(g(id))draft[k]=g(id).value})}
-function visionSheet(){const d=draft,t=d.type,bgk=d.bg||VDEF[t];openSheet(`<h2>${d.id?'Elem szerkesztése':'Új elem a Vision Boardra'}</h2><p class="muted">Ami szem előtt van, az valósággá válik.</p>
+function visionSheet(){const d=draft,t=d.type,bgk=d.bg||VDEF[t];openSheet(`<h2>${d.id?'Elem szerkesztése':vIsGoal(d)?'Új cél':'Új elem'}</h2><p class="muted">Ami szem előtt van, az valósággá válik.</p>
  <div class="field"><span class="lbl">Típus</span><div class="vtypes">${Object.entries(VT).map(([k,x])=>`<button class="${t===k?'on':''}" data-a="vset" data-k="type" data-v="${k}" aria-pressed="${t===k}">${ic(x.i,18)}<span>${x.n}</span></button>`).join('')}</div></div>
  ${t==='img'?`<div class="field"><label for="vimg">Kép feltöltése</label><input class="inp" type="file" id="vimg" accept="image/*">${d.img?`<img src="${d.img}" alt="Előnézet" style="border-radius:18px;margin-top:8px;max-height:180px;object-fit:cover">`:''}</div>`:''}
  <div class="field"><label for="vt">${t==='img'?'Felirat':VT[t].n}</label><textarea class="inp" id="vt" maxlength="140" placeholder="${VPH[t]}">${esc(d.text)}</textarea></div>
@@ -3075,6 +3111,9 @@ const VISION_A={
  vmpick(el){$('#vmw').value=el.dataset.v;document.querySelectorAll('[data-a="vmpick"]').forEach(b=>b.classList.toggle('on',b===el))},
  vmonthSave(){const M=vMeta(),w=$('#vmw').value.trim(),i=$('#vmi').value.trim();M.months=M.months||{};if(w)M.months[vMonthKey()]={word:w,intent:i};else delete M.months[vMonthKey()];save();closeSheet();render(true);toast(w?'A hónap szava elmentve ✨':'Törölve')},
  vgratAdd(){const i=$('#vgi'),t=i&&i.value.trim();if(!t){toast('Írd be, miért vagy hálás');i&&i.focus();return}(S.grat=S.grat||[]).push({id:uid(),date:TODAY,t});save();render(true);toast('Hála elmentve 💗');setTimeout(()=>{const n=$('#vgi');if(n)n.focus()},60)},
+ addVisionGoal(){A.addVision({dataset:{t:'goal'}})},
+ gjPrompt(){S.ui.gp=(S.ui.gp||0)+1;render(true)},
+ openGrat(){S.ui.vv='grat';A.go({dataset:{s:'vision'}})},
  vgratDel(el){S.grat=(S.grat||[]).filter(g=>g.id!==el.dataset.id);save();render(true)},
  vletterNew(){draft={text:'',open:keyOf(addDays(now(),182))};vLetterSheet()},
  vlset(el){const t=$('#vlt');if(t)draft.text=t.value;draft.open=el.dataset.v;vLetterSheet()},
@@ -3105,7 +3144,7 @@ const VISION_A={
   if(vIsGoal(d)){const old=d.steps||[];d.steps=(d.stepsTxt||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>({t:x,d:!!(old.find(o=>o.t===x)||{}).d}));d.note=(d.note||'').trim();d.habits=vHabits(d).map(h=>h.id);delete d.habit}else{delete d.steps;delete d.due;delete d.note;delete d.habit;delete d.habits;delete d.done}
   if(d.type==='reminder'&&!d.when)d.when='07:30';if(d.type!=='reminder')delete d.when;if(d.type!=='img')delete d.img;
   const {stepsTxt,...it}=d;
-  if(it.id){const i=S.vision.findIndex(x=>x.id===it.id);if(i>=0)S.vision[i]=it;toast('Mentve ✨')}else{S.vision.unshift({...it,id:uid()});S.ui.vf='Mind';S.ui.vv='board';toast('Felkerült a Vision Boardra ✨')}
+  if(it.id){const i=S.vision.findIndex(x=>x.id===it.id);if(i>=0)S.vision[i]=it;toast('Mentve ✨')}else{S.vision.unshift({...it,id:uid()});S.ui.vf='Mind';S.ui.vv=vIsGoal(it)?'goals':it.type==='affirm'?'affirm':'goals';toast(vIsGoal(it)?'Új cél felvéve ✨':'Felkerült ✨')}
   save();closeSheet();if(S.ui.sub!=='vision'){pushNav();S.ui.sub='vision'}render(!!it.id)}
 };
 Object.assign(A,VISION_A,AREA_A);
@@ -3271,7 +3310,7 @@ function backupFile(){restoreDraft=null;const f=document.createElement('input');
   f.addEventListener('change',()=>{const file=f.files[0];f.remove();if(!file)return;const rd=new FileReader();rd.onload=()=>{let o=null;try{o=JSON.parse(rd.result)}catch(e){}const d=o&&(o.data||o);
     if(!d||!Array.isArray(d.habits)||typeof d.log!=='object'){toast('Ez nem Bloomsette mentés');return}restoreDraft=d;
     const days=Object.keys(d.log||{}).length;openSheet(`<h2>Visszaállítás</h2><p class="muted">${o.date?`Mentés ideje: ${new Date(o.date).toLocaleString('hu-HU')}`:''}</p>
-     <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-top:14px"><div class="kpi"><b>${d.habits.length}</b><small>szokás</small></div><div class="kpi"><b>${days}</b><small>nap előzmény</small></div><div class="kpi"><b>${(d.vision||[]).length}</b><small>Vision Board elem</small></div></div>
+     <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-top:14px"><div class="kpi"><b>${d.habits.length}</b><small>szokás</small></div><div class="kpi"><b>${days}</b><small>nap előzmény</small></div><div class="kpi"><b>${(d.vision||[]).length}</b><small>elem az Álomtáblán</small></div></div>
      <div class="insight" style="margin-top:14px">${ic('shield')}<p>A jelenlegi adataid helyére a mentés kerül. Ha bizonytalan vagy, előbb készíts mentést a mostani állapotról is.</p></div>
      <div class="btns"><button class="btn ghost" data-a="closeSheet">Mégse</button><button class="btn" data-a="restoreOk">Visszaállítás</button></div>`)};rd.readAsText(file)});f.click()}
 
