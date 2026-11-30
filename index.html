@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="bloomly-version" content="20261108124119">
-<link rel="icon" type="image/png" sizes="256x256" href="bloomly-256.png?v=20261108124119">
+<meta name="bloomly-version" content="20261130191125">
+<link rel="icon" type="image/png" sizes="256x256" href="bloomly-256.png?v=20261130191125">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style><title>Bloomsette</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -185,6 +185,15 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .chip{white-space:nowrap;padding:8px 14px;border-radius:999px;background:var(--bg2);font-size:13px;font-weight:600;color:var(--text);border:1px solid transparent;transition:all .3s}
 .chip.on{background:var(--lav-soft);color:var(--lav-deep);border-color:color-mix(in srgb,var(--lav) 70%,transparent)}
 .wrapchips{flex-wrap:wrap;overflow:visible}
+.wheel{position:relative;display:grid;grid-template-columns:1.15fr 1.45fr .8fr;gap:4px;height:190px;border-radius:20px;background:var(--bg2);overflow:hidden;padding:0 6px}
+.wheel::before,.wheel::after{content:"";position:absolute;left:0;right:0;height:62px;z-index:2;pointer-events:none}
+.wheel::before{top:0;background:linear-gradient(var(--bg2),transparent)}.wheel::after{bottom:0;background:linear-gradient(transparent,var(--bg2))}
+.wh-band{position:absolute;left:6px;right:6px;top:76px;height:38px;border-radius:12px;background:var(--card);box-shadow:0 2px 10px -6px rgba(80,60,120,.5);z-index:0}
+.whc{position:relative;z-index:1;height:190px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:76px 0;box-sizing:border-box;outline:none;overscroll-behavior:contain}
+.whc::-webkit-scrollbar{display:none}
+.whi{height:38px;line-height:38px;text-align:center;scroll-snap-align:center;color:var(--text2);font-size:15.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .15s,font-size .15s}
+.whi.on{color:var(--ink);font-weight:700;font-size:17px}.whi.off{opacity:.3}
+.wh-hint{font-size:12px;margin-top:8px}
 .dt-chips{gap:4px}.dt-chips .chip{flex:1 1 auto;text-align:center;padding:8px 5px;font-size:clamp(10.5px,3.15vw,11.5px)}
 .chip.pm-own{display:inline-flex;align-items:center;gap:2px;padding:0 4px 0 0}.chip.pm-own>button{padding:8px 4px 8px 14px;font:inherit;color:inherit}
 .chip.pm-own .pm-x{padding:4px 7px;font-size:11px;opacity:.6;border-radius:50%}
@@ -2286,14 +2295,30 @@ function medTick(){const t=Date.now(),left=Math.max(0,medEnd-t),el=$('#medTime')
 function readSl(){if(!slDraft)slDraft=JSON.parse(JSON.stringify(S.sleep[TODAY]||{bed:'23:00',wake:'07:00',q:0,dream:'',tags:[]}));const b=$('#slb'),w=$('#slw'),d=$('#sld');if(b&&b.value)slDraft.bed=b.value;if(w&&w.value)slDraft.wake=w.value;if(d)slDraft.dream=d.value}
 /* Egyéb kapcsolat: saját szöveg (a c.rel-ben tárolva), ha nem a négy alapérték egyike */
 const relOther=c=>!!c.relO||(!!c.rel&&!RELS.includes(c.rel));
+/* Görgethető dátumválasztó: három oszlop (év, hónap, nap), a középső sávban lévő érték a kiválasztott */
+const WH_H=38;
+function wheelCol(id,items,sel){const i=Math.max(0,items.findIndex(x=>String(x[0])===String(sel)));return`<div class="whc" id="${id}" data-i="${i}" role="listbox" tabindex="0">${items.map(([v,l],j)=>`<div class="whi ${j===i?'on':''}" data-v="${v}" data-j="${j}" role="option">${l}</div>`).join('')}</div>`}
+function bdayWheel(c){const cy=now().getFullYear(),m=c.bday?+c.bday.slice(0,2):now().getMonth()+1,d=c.bday?+c.bday.slice(3):now().getDate();
+  const years=[['','Nem tudom'],...[...Array(cy-1919)].map((_,i)=>[cy-i,String(cy-i)])],months=[...Array(12)].map((_,i)=>[i+1,fmt(`2000-${String(i+1).padStart(2,'0')}-01`,{month:'long'})]),days=[...Array(31)].map((_,i)=>[i+1,String(i+1)]);
+  return`<div class="wheel"><span class="wh-band" aria-hidden="true"></span>${wheelCol('wy',years,c.year||'')}${wheelCol('wm',months,m)}${wheelCol('wd',days,d)}</div><p class="muted wh-hint">Görgess az évre, a hónapra és a napra. Ha nem tudod az évet, válaszd a „Nem tudom” lehetőséget.</p>`}
+const wheelIdx=c=>Math.max(0,Math.min(c.children.length-1,Math.round(c.scrollTop/WH_H)));
+function wheelVal(id){const c=$('#sheet #'+id);return c?c.children[wheelIdx(c)].dataset.v:''}
+function wheelMark(c){const i=wheelIdx(c);[...c.children].forEach((x,j)=>x.classList.toggle('on',j===i))}
+/* A hónaphoz (és szökőévhez) nem illő napok halványak; ha ilyen lenne kiválasztva, a hónap utolsó napjára ugrik */
+function wheelDays(){const dc=$('#sheet #wd');if(!dc)return;const y=+(wheelVal('wy')||2000),m=+wheelVal('wm'),dim=new Date(y,m,0).getDate();[...dc.children].forEach((x,j)=>x.classList.toggle('off',j>=dim));if(wheelIdx(dc)>=dim)dc.scrollTo({top:(dim-1)*WH_H,behavior:'smooth'})}
+function wheelInit(){document.querySelectorAll('#sheet .whc').forEach(c=>{c.scrollTop=+c.dataset.i*WH_H;let t;
+  c.addEventListener('scroll',()=>{wheelMark(c);clearTimeout(t);t=setTimeout(()=>{c.dataset.i=wheelIdx(c);wheelDays()},140)},{passive:true});
+  c.addEventListener('click',e=>{const it=e.target.closest('.whi');if(it)c.scrollTo({top:+it.dataset.j*WH_H,behavior:'smooth'})});
+  c.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();c.scrollTo({top:(wheelIdx(c)+(e.key==='ArrowDown'?1:-1))*WH_H,behavior:'smooth'})}})});wheelDays()}
 function contactSheet(){const c=draft;openSheet(`<h2>${c.id?'Kapcsolat szerkesztése':'Új kapcsolat'}</h2><p class="muted">A születésnap előtt 3 nappal kedvesen emlékeztetünk.</p>
   <div class="field"><label for="cn">Név</label><input class="inp" id="cn" value="${esc(c.name)}" maxlength="30" placeholder="pl. Réka"></div>
   <div class="field"><span class="lbl">Kapcsolat</span><div class="chips wrapchips">${RELS.map(r=>`<button class="chip ${!relOther(c)&&c.rel===r?'on':''}" data-a="cset" data-v="${r}">${r}</button>`).join('')}<button class="chip ${relOther(c)?'on':''}" data-a="cset" data-v="Egyéb">Egyéb</button></div>
    ${relOther(c)?`<input class="inp" id="crel" style="margin-top:10px" maxlength="30" value="${esc(c.rel||'')}" placeholder="pl. Keresztanya, Szomszéd, Edző" aria-label="Kapcsolat megnevezése">`:''}</div>
-  <div class="field"><label for="cb">Születésnap</label><input class="inp" type="date" id="cb" value="${c.bday?(c.year||2000)+'-'+c.bday:''}"></div>
+  <div class="field"><span class="lbl">Születésnap</span>${bdayWheel(c)}</div>
   <div class="field"><label for="cno">Ajándékötletek, jegyzet</label><textarea class="inp" id="cno" placeholder="Mit szeret? Mire vágyik?">${esc(c.note)}</textarea></div>
-  <div class="btns">${c.id?`<button class="btn danger" data-a="delContact">Törlés</button>`:''}<button class="btn" data-a="saveContact">Mentés</button></div>`)}
-function readContact(){const n=$('#cn'),b=$('#cb'),no=$('#cno'),ro=$('#crel');if(ro)draft.rel=ro.value;if(n)draft.name=n.value;if(no)draft.note=no.value;if(b&&b.value){const y=+b.value.slice(0,4);draft.bday=b.value.slice(5);draft.year=y===2000&&!draft.year?null:y}}
+  <div class="btns">${c.id?`<button class="btn danger" data-a="delContact">Törlés</button>`:''}<button class="btn" data-a="saveContact">Mentés</button></div>`);wheelInit()}
+function readContact(){const n=$('#cn'),b=$('#cb'),no=$('#cno'),ro=$('#crel');
+  if($('#wy')){const y=wheelVal('wy'),m=+wheelVal('wm'),d=Math.min(+wheelVal('wd'),new Date(+(y||2000),m,0).getDate());draft.bday=`${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;draft.year=y?+y:null}if(ro)draft.rel=ro.value;if(n)draft.name=n.value;if(no)draft.note=no.value;if(b&&b.value){const y=+b.value.slice(0,4);draft.bday=b.value.slice(5);draft.year=y===2000&&!draft.year?null:y}}
 const EXTRA_A={
  habitsList(){S.ui.hv='list';if(S.ui.tab==='habits'&&!S.ui.sub){render(true);return}A.tab({dataset:{t:'habits',keep:'1'}})},
  newCat(){syncDraft();draft.newCat=!draft.newCat;habitSheet();if(draft.newCat)setTimeout(()=>{const i=$('#hcat');if(i)i.focus()},60)},
