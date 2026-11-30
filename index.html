@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="bloomly-version" content="20261130203257">
-<link rel="icon" type="image/png" sizes="256x256" href="bloomly-256.png?v=20261130203257">
+<meta name="bloomly-version" content="20261130205107">
+<link rel="icon" type="image/png" sizes="256x256" href="bloomly-256.png?v=20261130205107">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style><title>Bloomsette</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3123,7 +3123,7 @@ const VISION_A={
  vyearPoster(){toast('A kép készül…');vYearPoster()},
  vedit(el){const v=S.vision.find(x=>x.id===el.dataset.id);draft=JSON.parse(JSON.stringify(v));draft.stepsTxt=(v.steps||[]).map(x=>x.t).join('\n');visionSheet()},
  vdel(el){if(!el.dataset.sure){el.dataset.sure=1;el.classList.add('danger');el.innerHTML=`${ic('trash',16)} Biztosan törlöd?`;return}S.vision=S.vision.filter(x=>x.id!==el.dataset.id);save();closeSheet();render(true);toast('Törölve a tábláról')},
- videa(el){const x=VIDEAS[+el.dataset.i];S.vision.unshift({id:uid(),type:x[0],text:x[1],cat:x[2],steps:x[0]==='goal'&&x[3]?x[3].map(t=>({t,d:false})):undefined,when:x[0]==='reminder'?x[3]:undefined});save();render(true);toast('Felkerült a táblára ✨')},
+ videa(el){const x=VIDEAS[+el.dataset.i];S.vision.unshift({id:uid(),type:x[0],text:x[1],cat:x[2],steps:x[0]==='goal'&&x[3]?x[3].map(t=>({t,d:false})):undefined,when:x[0]==='reminder'?x[3]:undefined});save();render(true);toast('Hozzáadva a saját megerősítéseidhez ✨')},
  vword(){const M=vMeta();openSheet(`<h2>Az év szava</h2><p class="muted">Egyetlen szó, ami ${now().getFullYear()}-ban emlékeztet arra, ki szeretnél lenni.</p>
   <div class="field"><label for="vwd">Szó</label><input class="inp" id="vwd" maxlength="24" value="${esc(M.word)}" placeholder="pl. Virágzás"></div>
   <div class="chips wrapchips" style="margin-top:10px">${['Virágzás','Bátorság','Nyugalom','Bőség','Egyensúly','Öröm','Szabadság','Jelenlét','Növekedés','Ragyogás'].map(w=>`<button class="chip ${M.word===w?'on':''}" data-a="vwpick" data-v="${w}">${w}</button>`).join('')}</div>
@@ -3164,18 +3164,18 @@ function vAffirm(){const mine=S.vision.filter(v=>v.type==='affirm'),have=new Set
   const f=S.ui.vafc||'Mind',lib=VAFF.map((x,i)=>({x,i})).filter(({x})=>!have.has(x[1])&&(f==='Mind'||x[0]===f)),cats=['Mind',...VCATS.map(c=>c[0]).filter(c=>VAFF.some(x=>x[0]===c))];
   return`<section class="vaff-hero" style="background:${vbgCss(bg)}"><span class="vh-sp" aria-hidden="true">${[...Array(7)].map((_,i)=>`<i style="--x:${(i*37+11)%96}%;--y:${(i*53+7)%88}%;--d:${(i%5)*.7}s"></i>`).join('')}</span>
    <div class="eyebrow">Mai megerősítésed</div><p class="vaff-t">${esc(cur.t)}</p><p class="vaff-hint">Vegyél egy mély levegőt, és engedd, hogy ez a gondolat elkísérjen ma.</p>
-   <div class="vaff-btns"><button class="btn ghost" data-a="vafNext">${ic('undo',16)} Másikat</button>${cur.id?`<button class="btn ghost" data-a="vopen" data-id="${cur.id}">${ic('sparkle',16)} Megnyitás</button>`:`<button class="btn" data-a="vafAdd" data-t="${esc(cur.t)}" data-c="${esc(cur.c||'')}">${ic('plus',16)} A táblámra</button>`}</div></section>
+   <div class="vaff-btns"><button class="btn ghost" data-a="vafNext">${ic('undo',16)} Másikat</button>${cur.id?`<button class="btn ghost" data-a="vopen" data-id="${cur.id}">${ic('sparkle',16)} Megnyitás</button>`:''}</div></section>
   <div class="vsec">Saját megerősítéseim · ${mine.length}</div>
   ${mine.length?`<div class="vlist">${mine.map(v=>`<button class="vrow vaff-row" data-a="vopen" data-id="${v.id}"><span class="tile" style="background:${vcol(v.cat)}">${ic('sparkle',18)}</span><span class="grow"><b>${esc(v.text)}</b><small>${esc(v.cat||'')}${v.fav?' · ♥ kedvenc':''}</small></span></button>`).join('')}</div>`:`<div class="card empty-note">Még nincs saját megerősítésed. Írj egyet, vagy válassz a tárból.</div>`}
   <button class="btn ghost" data-a="addVision" data-t="affirm">${ic('plus',16)} Saját megerősítés írása</button>
   <div class="vsec">Megerősítés-tár</div>
   <div class="chips">${cats.map(c=>`<button class="chip ${f===c?'on':''}" data-a="vafc" data-v="${c}">${c==='Mind'?'':`<span class="cdot" style="background:${vcol(c)}"></span>`}${c}</button>`).join('')}</div>
-  <div class="vlist">${lib.map(({x,i})=>`<div class="videa"><span class="cdot" style="background:${vcol(x[0])};width:12px;height:12px;margin:0"></span><p><small>${x[0]}</small>${esc(x[1])}</p><button data-a="vafAdd" data-i="${i}" aria-label="Hozzáadás a táblához">${ic('plus',18)}</button></div>`).join('')||`<div class="card empty-note">Ebből a kategóriából mindet felvetted. 🌸</div>`}</div>`}
+  <div class="vlist">${lib.map(({x,i})=>`<div class="videa"><span class="cdot" style="background:${vcol(x[0])};width:12px;height:12px;margin:0"></span><p><small>${x[0]}</small>${esc(x[1])}</p><button data-a="vafAdd" data-i="${i}" aria-label="Hozzáadás a saját megerősítéseimhez">${ic('plus',18)}</button></div>`).join('')||`<div class="card empty-note">Ebből a kategóriából mindet felvetted. 🌸</div>`}</div>`}
 const VAFF_A={
  vafNext(){S.ui.vaf=(S.ui.vaf||0)+1;render(true)},
  vafc(el){S.ui.vafc=el.dataset.v;render(true)},
- vafAdd(el){const x=el.dataset.i!=null?VAFF[+el.dataset.i]:[el.dataset.c||'Önszeretet',el.dataset.t];if(!x||!x[1])return;if(S.vision.some(v=>v.text===x[1])){toast('Ez már a tábládon van');return}
-  S.vision.unshift({id:uid(),type:'affirm',text:x[1],cat:x[0]||'Önszeretet',bg:'rose'});save();render(true);toast('Felkerült a táblára ✨')},
+ vafAdd(el){const x=el.dataset.i!=null?VAFF[+el.dataset.i]:[el.dataset.c||'Önszeretet',el.dataset.t];if(!x||!x[1])return;if(S.vision.some(v=>v.text===x[1])){toast('Ez már a saját megerősítéseid között van');return}
+  S.vision.unshift({id:uid(),type:'affirm',text:x[1],cat:x[0]||'Önszeretet',bg:'rose'});save();render(true);toast('Hozzáadva ✨')},
  vafPlay(){const mine=S.vision.filter(v=>v.type==='affirm');vpL=mine.length?mine:VAFF.slice(0,5).map((x,i)=>({id:'t'+i,type:'affirm',text:x[1],cat:x[0],bg:VAFF_BG[i]}));vpI=0;vpShow()}
 };
 Object.assign(A,VAFF_A);
