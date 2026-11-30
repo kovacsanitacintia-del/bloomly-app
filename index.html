@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="bloomly-version" content="20261130205107">
-<link rel="icon" type="image/png" sizes="256x256" href="bloomly-256.png?v=20261130205107">
+<meta name="bloomly-version" content="20261130205626">
+<link rel="icon" type="image/png" sizes="256x256" href="bloomly-256.png?v=20261130205626">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style><title>Bloomsette</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3025,8 +3025,8 @@ function vDetail(v){const t=v.type,s=v.steps||[],hs=vHabits(v),p=vProg(v);
    <div class="btns"><button class="btn ${v.done?'ghost':''}" data-a="vdone" data-id="${v.id}">${v.done?'Visszaállítás folyamatban lévőre':'Elértem! 🎉'}</button></div>`:''}
   <div class="btns" style="margin-top:${vIsGoal(v)?10:22}px"><button class="btn ghost" data-a="vedit" data-id="${v.id}">${ic('pen',16)} Szerkesztés</button><button class="btn ghost" data-a="vdel" data-id="${v.id}">${ic('trash',16)} Törlés</button></div>`)}
 function vRead(){const g=id=>document.getElementById(id);[['vt','text'],['vn','note'],['vd','due'],['vw','when'],['vs','stepsTxt']].forEach(([id,k])=>{if(g(id))draft[k]=g(id).value})}
-function visionSheet(){const d=draft,t=d.type,bgk=d.bg||VDEF[t];openSheet(`<h2>${d.id?'Elem szerkesztése':vIsGoal(d)?'Új cél':'Új elem'}</h2><p class="muted">Ami szem előtt van, az valósággá válik.</p>
- <div class="field"><span class="lbl">Típus</span><div class="vtypes">${Object.entries(VT).filter(([k])=>['goal','dream','affirm'].includes(k)||k===t).map(([k,x])=>`<button class="${t===k?'on':''}" data-a="vset" data-k="type" data-v="${k}" aria-pressed="${t===k}">${ic(x.i,18)}<span>${x.n}</span></button>`).join('')}</div></div>
+function visionSheet(){const d=draft,t=d.type,bgk=d.bg||VDEF[t];openSheet(`<h2>${t==='affirm'?(d.id?'Megerősítés szerkesztése':'Új megerősítés'):d.id?'Cél szerkesztése':'Új cél'}</h2><p class="muted">Ami szem előtt van, az valósággá válik.</p>
+ ${t==='affirm'?'':`<div class="field"><span class="lbl">Típus</span><div class="vtypes">${Object.entries(VT).filter(([k])=>['goal','dream'].includes(k)||k===t).map(([k,x])=>`<button class="${t===k?'on':''}" data-a="vset" data-k="type" data-v="${k}" aria-pressed="${t===k}">${ic(x.i,18)}<span>${x.n}</span></button>`).join('')}</div></div>`}
  ${t==='img'?`<div class="field"><label for="vimg">Kép feltöltése</label><input class="inp" type="file" id="vimg" accept="image/*">${d.img?`<img src="${d.img}" alt="Előnézet" style="border-radius:18px;margin-top:8px;max-height:180px;object-fit:cover">`:''}</div>`:''}
  <div class="field"><label for="vt">${t==='img'?'Felirat':VT[t].n}</label><textarea class="inp" id="vt" maxlength="140" placeholder="${VPH[t]}">${esc(d.text)}</textarea></div>
  ${vIsGoal(d)?`<div class="field"><label for="vn">Miért fontos ez nekem?</label><textarea class="inp" id="vn" maxlength="200" placeholder="Hogyan fogod érezni magad, amikor eléred?">${esc(d.note||'')}</textarea></div>
