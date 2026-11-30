@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="bloomly-version" content="20261130193314">
-<link rel="icon" type="image/png" sizes="256x256" href="bloomly-256.png?v=20261130193314">
+<meta name="bloomly-version" content="20261130193727">
+<link rel="icon" type="image/png" sizes="256x256" href="bloomly-256.png?v=20261130193727">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style><title>Bloomsette</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3312,7 +3312,7 @@ function challengesView(){const ci=chInfo(),done=S.ch.done||[];
     <button class="link" data-a="chQuit" style="margin-top:8px">Kihívás feladása</button></section>`:`<section class="card empty-note">Válassz egy kihívást, és kezdd el még ma. Egyszerre egy kihívás lehet aktív.</section>`;
   return`<div class="top"><button class="iconbtn" data-a="back" aria-label="Vissza">${ic('back')}</button><h1 class="grow">Kihívások</h1>${done.length?`<span class="rar l" style="font-size:11px;padding:6px 10px">${done.length} teljesítve</span>`:''}</div>${act}
   <div class="sec-h"><h2>Saját kihívásaim</h2><button class="link" data-a="chNew">+ Új</button></div>
-  ${(S.ch.own||[]).length?`<div class="vlist">${S.ch.own.map(p=>{const n=done.filter(x=>x.id===p.id).length,cur=ci&&ci.p.id===p.id;return`<div class="vrow"><span class="tile" style="background:${p.c}">${ic(p.i,20)}</span><span class="grow" data-a="chEdit" data-v="${p.id}" role="button" tabindex="0"><b>${esc(p.n)}</b><small>${p.t.length} nap${p.d?` · ${esc(p.d)}`:''}${n?` · ${n}× teljesítve`:''} · koppints a szerkesztéshez</small></span>${cur?'<span class="rar k">Aktív</span>':`<button class="btn ghost" style="padding:9px 14px;font-size:13px" data-a="chStart" data-v="${p.id}">Indítás</button>`}</div>`}).join('')}</div>`
+  ${(S.ch.own||[]).length?`<div class="vlist">${S.ch.own.map(p=>{const n=done.filter(x=>x.id===p.id).length,cur=ci&&ci.p.id===p.id;return`<div class="vrow"><span class="tile" style="background:${p.c}">${ic(p.i,20)}</span><span class="grow" data-a="chEdit" data-v="${p.id}" role="button" tabindex="0"><b>${esc(p.n)}</b><small>${p.t.length} nap${p.d?` · ${esc(p.d)}`:''}${n?` · ${n}× teljesítve`:''} · koppints a szerkesztéshez</small></span>${cur?'<span class="rar k">Aktív</span>':`<button class="btn ghost" style="padding:9px 14px;font-size:13px" data-a="chStart" data-v="${p.id}">Indítás</button>`}<button class="vletter-x" data-a="chDelRow" data-v="${p.id}" aria-label="${esc(p.n)} törlése">${ic('trash',16)}</button></div>`}).join('')}</div>`
    :`<button class="card ch-new" data-a="chNew"><span class="tile">${ic('plus',20)}</span><span class="grow"><b>Saját kihívás létrehozása</b><small>Te döntöd el, mennyi ideig tart, és mi legyen a napi feladat.</small></span></button>`}
   <div class="sec-h"><h2>Programok</h2></div><div class="vlist">${CHALLENGES.map(p=>{const n=done.filter(x=>x.id===p.id).length,cur=ci&&ci.p.id===p.id;return`<div class="vrow"><span class="tile" style="background:${p.c}">${ic(p.i,20)}</span><span class="grow"><b>${p.n}</b><small>${p.d}${n?` · ${n}× teljesítve`:''}</small></span>${cur?'<span class="rar k">Aktív</span>':`<button class="btn ghost" style="padding:9px 14px;font-size:13px" data-a="chStart" data-v="${p.id}">Indítás</button>`}</div>`}).join('')}</div>`}
 
@@ -3476,6 +3476,8 @@ const F_A={
   S.ch.own=S.ch.own||[];const k=S.ch.own.findIndex(x=>x.id===p.id);if(k>=0)S.ch.own[k]=p;else S.ch.own.push(p);
   if(S.ch.cur&&S.ch.cur.id===p.id)Object.keys(S.ch.cur.done).forEach(d=>{if(+d>len)delete S.ch.cur.done[d]});
   save();closeSheet();render(true);toast(k>=0?'Kihívás mentve':'Kész a saját kihívásod! Indítsd el, amikor szeretnéd 🌱')},
+ chDelRow(el){if(!el.classList.contains('sure')){document.querySelectorAll('.vletter-x.sure').forEach(b=>{b.classList.remove('sure');b.innerHTML=ic('trash',16)});el.classList.add('sure');el.textContent='Törlöd?';return}
+  const id=el.dataset.v,p=(S.ch.own||[]).find(x=>x.id===id);if(S.ch.cur&&S.ch.cur.id===id)S.ch.cur=null;S.ch.own=(S.ch.own||[]).filter(x=>x.id!==id);save();render(true);toast(`${p?p.n:'Kihívás'} törölve`)},
  chDel(el){if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Biztosan törlöd?';return}if(S.ch.cur&&S.ch.cur.id===chd.id)S.ch.cur=null;S.ch.own=(S.ch.own||[]).filter(x=>x.id!==chd.id);save();closeSheet();render(true);toast('Kihívás törölve')},
  chQuit(el){if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Biztosan feladod? Koppints újra';return}S.ch.cur=null;save();render(true);toast('Bármikor újrakezdheted 🌿')},
  /* víz */
