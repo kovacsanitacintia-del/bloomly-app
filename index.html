@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="bloomly-version" content="20261130191815">
-<link rel="icon" type="image/png" sizes="256x256" href="bloomly-256.png?v=20261130191815">
+<meta name="bloomly-version" content="20261130192309">
+<link rel="icon" type="image/png" sizes="256x256" href="bloomly-256.png?v=20261130192309">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style><title>Bloomsette</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1513,9 +1513,16 @@ function totalDone(s=S){const ids=new Set(s.habits.map(h=>h.id));return Object.v
 function dropHabit(id){const p0=petals();S.habits=S.habits.filter(x=>x.id!==id);for(const k in S.log){S.log[k]=S.log[k].filter(x=>x!==id);if(!S.log[k].length)delete S.log[k]}return p0-petals()}
 const dropMsg=(n,d)=>n+(d>0?` · −${d} szirom`:"");
 function perfectDays(s=S){return Object.keys(s.log).filter(k=>dayRate(k,s)===1).length}
-function petals(s=S){return totalDone(s)*10+(s.pomo||[]).length*10+Object.keys(s.kind||{}).length*5+Object.keys(s.checkins).length*15+Object.keys(s.reflections).length*15+Object.keys(s.moods).length*5}
+/* Egy elvégzett feladat (szokás, fókuszidő) 5 szirom */
+function petals(s=S){return totalDone(s)*5+(s.pomo||[]).length*5+Object.keys(s.kind||{}).length*5+Object.keys(s.checkins).length*15+Object.keys(s.reflections).length*15+Object.keys(s.moods).length*5}
 /* A szintek szándékosan távol vannak egymástól: a felsőkhöz hónapokig tartó kitartás kell */
-const LEVELS=[[0,'Mag','🌰'],[300,'Csíra','🌱'],[800,'Hajtás','🌿'],[1500,'Bimbó','🌷'],[2500,'Virágzó','🌸'],[3800,'Virágoskert','💐'],[5500,'Kert','🏡'],[7500,'Rózsakert','🌹'],[10000,'Liget','🌳'],[13000,'Virágmező','🌼'],[17000,'Édenkert','🌺'],[22000,'Varázskert','✨'],[28000,'Tündérkert','🧚'],[35000,'Királyi kert','👑'],[45000,'Bloom Paradicsom','🏵️']];
+const LV_NAMES=[['Mag','🌰'],['Csíra','🌱'],['Hajtás','🌿'],['Levélke','🍃'],['Rügy','🌾'],['Bimbó','🌷'],['Kis virág','🌼'],['Virágzó','🌸'],['Csokor','💐'],['Virágágyás','🪴'],
+ ['Virágoskert','🌺'],['Pillangókert','🦋'],['Méhlegelő','🐝'],['Kert','🏡'],['Rózsakert','🌹'],['Levendulamező','💜'],['Napraforgómező','🌻'],['Gyümölcsös','🍎'],['Liget','🌳'],['Virágmező','🏞️'],
+ ['Tavirózsás tó','🪷'],['Szivárványkert','🌈'],['Holdfénykert','🌙'],['Csillagkert','⭐'],['Napfénykert','☀️'],['Harmatkert','💧'],['Kristálykert','💎'],['Édenkert','🌴'],['Varázskert','✨'],['Tündérkert','🧚'],
+ ['Álomkert','💭'],['Hercegnőkert','🎀'],['Királyi kert','👑'],['Palotakert','🏰'],['Aranykert','🌟'],['Gyöngykert','🤍'],['Misztikus kert','🔮'],['Égi kert','☁️'],['Csillagösvény','🌠'],['Holdudvar','🌕'],
+ ['Napkorona','🌞'],['Virágkorona','💮'],['Örökkert','♾️'],['Mennyei kert','🕊️'],['Bloom Paradicsom','🏵️']];
+/* 45 szint: a határok egyre távolabb vannak egymástól (55·n^1,75, kerekítve) */
+const LEVELS=LV_NAMES.map(([n,e],i)=>{const v=i?55*Math.pow(i,1.75):0,r=v<1000?10:v<10000?50:100;return[Math.round(v/r)*r,n,e]});
 /* Az összes szint egy listában: ami megvan, ahol most tartasz, és mennyi szirom kell a többihez */
 function lvSheetHTML(){const pt=petals(),lv=level(pt);
   return`<h2>A Bloom Kert szintjei</h2><p class="muted">${pt.toLocaleString('hu-HU')} szirmod van · ${lv.i+1}. szint a ${LEVELS.length}-ből. Szirmot a pipált szokásokért, a hangulatért, a ráhangolódásért, a reflexióért, a fókuszidőért és a kedvességekért kapsz.</p>
@@ -1575,7 +1582,7 @@ function allBadges(s=S){
    {g:'Különleges',id:'vision10',n:'Álmodozó',d:'10 elem a Vision Boardon',tier:'peach',icon:'image',v:(s.vision||[]).length,goal:10},
    {g:'Különleges',id:'contacts5',n:'Szeretetháló',d:'5 fontos ember a kapcsolataid között',tier:'coral',icon:'heart',v:(s.contacts||[]).length,goal:5},
    {g:'Különleges',id:'therapy5',n:'Bátor szív',d:'5 terápiás jegyzet',tier:'lav',icon:'chat',v:((s.therapy||{}).sessions||[]).length,goal:5},
-   {g:'Különleges',id:'grove',n:'Ligetőr',d:'Liget szint a Bloom Kertben (10 000 szirom)',tier:'arany',icon:'sprout',v:petals(s),goal:10000,rare:true},
+   {g:'Különleges',id:'grove',n:'Ligetőr',d:`Liget szint a Bloom Kertben (${LEVELS.find(l=>l[1]==='Liget')[0].toLocaleString('hu-HU')} szirom)`,tier:'arany',icon:'sprout',v:petals(s),goal:LEVELS.find(l=>l[1]==='Liget')[0],rare:true},
    {g:'Sorozatok',id:'b21',n:'Három hét',d:'21 napos sorozat',tier:'sky',icon:'leaf',v:L,goal:21},
    {g:'Sorozatok',id:'b180',n:'Fél év virágzás',d:'180 napos sorozat',tier:'orchid',icon:'sun',v:L,goal:180,rare:true},
    {g:'Szokások',id:'t10',n:'Tíz bimbó',d:'10 teljesített szokás',tier:'mint',icon:'sprout',v:T,goal:10},
@@ -1616,6 +1623,7 @@ function unlocks(s=S){
   const med=(s.med||[]).length,fit=Object.values((s.fitness||{}).log||{}).filter(x=>x.done).length,M=Object.keys(s.moods).length;
   const season=(a,b)=>(a<=b?mo>=a&&mo<=b:mo>=a||mo<=b)?1:0;
   const md=(mo+1)*100+now().getDate(),sleepN=Object.keys(s.sleep||{}).length;
+  const pomoN=(s.pomo||[]).length,kindN=Object.keys(s.kind||{}).length,gratN=(s.grat||[]).length,dreamN=(s.vision||[]).filter(v=>v.done).length,letterN=(s.vletters||[]).length,finN=((s.fin||{}).tx||[]).length,dateN=(s.dates||[]).length;
   return[
    {c:'Virágok',id:'lav',n:'Levendula',r:'k',d:'Kezdő növény',v:1,g:1,col:'#CBB7F7'},
    {c:'Virágok',id:'tulip',n:'Pasztell tulipán',r:'k',d:'10 teljesítés',v:T,g:10,col:'#F5D3DC'},
@@ -1702,9 +1710,36 @@ function unlocks(s=S){
    {c:'Díszek',id:'greenhouse',n:'Üvegház',r:'r',d:'20 elem a Vision Boardon',v:(s.vision||[]).length,g:20,col:'#E3F1EE',fix:1},
    {c:'Díszek',id:'beehive',n:'Méhkaptár',r:'s',d:'100 reggeli ráhangolódás',v:C,g:100,col:'#FBEFC4',fix:1},
    {c:'Díszek',id:'hammock',n:'Függőágy',r:'s',d:'50 elvégzett edzés',v:fit,g:50,col:'#F2E6D8',fix:1},
+   {c:'Virágok',id:'redpoppy',n:'Vadpipacs',r:'k',d:'30 teljesítés',v:T,g:30,col:'#FBD3CF',fix:1},
+   {c:'Virágok',id:'pansy',n:'Árvácska',r:'k',d:'5 kedvesség',v:kindN,g:5,col:'#E6DDF7',fix:1},
+   {c:'Virágok',id:'aster',n:'Őszirózsa',r:'r',d:'40 hangulatbejegyzés',v:M,g:40,col:'#EDE3FA',fix:1},
+   {c:'Virágok',id:'zinnia',n:'Rézvirág',r:'r',d:'80 teljesítés',v:T,g:80,col:'#FCE0D0',fix:1},
+   {c:'Virágok',id:'hyacinth',n:'Jácint',r:'r',d:'12 napos sorozat',v:L,g:12,col:'#F6DCEB',fix:1},
+   {c:'Virágok',id:'clematis',n:'Iszalag',r:'s',d:'20 fókusz-alkalom',v:pomoN,g:20,col:'#E3DBF7',fix:1},
+   {c:'Fák és bokrok',id:'fern',n:'Páfrány',r:'r',d:'20 alvásnapló-bejegyzés',v:sleepN,g:20,col:'#DDF0D9',fix:1},
+   {c:'Fák és bokrok',id:'lilac',n:'Orgonabokor',r:'r',d:'150 teljesítés',v:T,g:150,col:'#EDE3FA',fix:1},
+   {c:'Fák és bokrok',id:'olive',n:'Olajfa cserépben',r:'s',d:'25 hála-bejegyzés',v:gratN,g:25,col:'#E4EDCF',fix:1},
+   {c:'Fák és bokrok',id:'peachtree',n:'Barackfa',r:'s',d:'35 napos sorozat',v:L,g:35,col:'#FFE3D3',fix:1},
+   {c:'Élőlények',id:'robin',n:'Vörösbegy',r:'k',d:'10 reggeli ráhangolódás',v:C,g:10,col:'#FCE0D0',fix:1},
+   {c:'Élőlények',id:'puppy',n:'Kiskutya',r:'r',d:'10 kedvesség',v:kindN,g:10,col:'#F3E3CF',fix:1},
+   {c:'Élőlények',id:'fox',n:'Rókakölyök',r:'s',d:'15 tökéletes nap',v:PD,g:15,col:'#FFE0C8',fix:1},
+   {c:'Élőlények',id:'turtle',n:'Teknős',r:'s',d:'40 fókusz-alkalom',v:pomoN,g:40,col:'#DDF0D9',fix:1},
+   {c:'Élőlények',id:'swan',n:'Hattyú',r:'l',d:'200 napos sorozat (a tavon úszik)',v:L,g:200,col:'#EEF3FA',fix:1},
+   {c:'Díszek',id:'gnome',n:'Kerti törpe',r:'k',d:'5 fontos dátum felvéve',v:dateN,g:5,col:'#FBE0E8',fix:1},
+   {c:'Díszek',id:'mailbox',n:'Virágos postaláda',r:'r',d:'1 levél a jövőbeli önmagadnak',v:letterN,g:1,col:'#F7E2C6',fix:1},
+   {c:'Díszek',id:'flowerbike',n:'Virágos bicikli',r:'r',d:'20 pénzügyi tétel rögzítve',v:finN,g:20,col:'#DCE8FA',fix:1},
+   {c:'Díszek',id:'gazebo',n:'Kerti pavilon',r:'s',d:'250 teljesítés',v:T,g:250,col:'#F2E6D8',fix:1},
+   {c:'Díszek',id:'well',n:'Kívánságkút',r:'l',d:'3 valóra vált álom a Vision Boardon',v:dreamN,g:3,col:'#E3EEFB',fix:1},
+   {c:'Szezonális',id:'carnival',n:'Farsangi konfetti',r:'s',d:'Szezonális · január 6. – február',v:md>=106&&md<=229?1:0,g:1,col:'#F7D9E6'},
+   {c:'Szezonális',id:'womensday',n:'Nőnapi tulipáncsokor',r:'s',d:'Szezonális · március 1–10.',v:md>=301&&md<=310?1:0,g:1,col:'#FBE0E8'},
+   {c:'Szezonális',id:'mothersday',n:'Anyák napi szívek',r:'s',d:'Szezonális · május 1–10.',v:md>=501&&md<=510?1:0,g:1,col:'#FCE0D8'},
+   {c:'Szezonális',id:'sunfield',n:'Napraforgómező',r:'s',d:'Szezonális · július–augusztus',v:season(6,7),g:1,col:'#FBEFC4'},
+   {c:'Szezonális',id:'harvest',n:'Szüreti szőlő',r:'s',d:'Szezonális · szeptember–október',v:season(8,9),g:1,col:'#E6DDF7'},
+   {c:'Szezonális',id:'advent',n:'Adventi koszorú',r:'s',d:'Szezonális · december 1–24.',v:md>=1201&&md<=1224?1:0,g:1,col:'#DDF0D9'},
+   {c:'Szezonális',id:'newyear',n:'Szilveszteri tűzijáték',r:'s',d:'Szezonális · december 28. – január 3.',v:md>=1228||md<=103?1:0,g:1,col:'#E3DBF7'},
    {c:'Díszek',id:'bridge',n:'Kis fahíd',r:'s',d:'3 teljesített kihívás',v:((s.ch||{}).done||[]).length,g:3,col:'#EDE1D3',fix:1},
   ].map(u=>{/* Nehezebb gyűjtemény: a célszámok duplák, a sorozatoknál másfélszeresek (a leírásban szereplő szám is igazodik) */
-   const keep=(s.gardenKeep||[]).includes(u.id);if(u.g<=1||u.fix)return{...u,old:u.v>=u.g,got:u.v>=u.g||keep};const m=/sorozat/.test(u.d)?1.5:2,raw=u.g*m,g=raw>=20?Math.round(raw/5)*5:Math.floor(raw);
+   const keep=u.c!=='Szezonális'&&(s.gardenKeep||[]).includes(u.id);if(u.g<=1||u.fix)return{...u,old:u.v>=u.g,got:u.v>=u.g||keep};const m=/sorozat/.test(u.d)?1.5:2,raw=u.g*m,g=raw>=20?Math.round(raw/5)*5:Math.floor(raw);
    return{...u,g,d:u.d.replace(String(u.g),String(g)),old:u.v>=u.g,got:u.v>=g||keep}})
 }
 function flower(x,y,s,type,col,delay=0,isNew){
@@ -1727,6 +1762,12 @@ function flower(x,y,s,type,col,delay=0,isNew){
   else if(type==='dahlia'){for(let k=0;k<3;k++)for(let i=0;i<10;i++)head+=`<ellipse cx="0" cy="${-H-(5-k*1.5)}" rx="${1.6-k*.3}" ry="${3-k*.7}" fill="${['#F4A9A0','#F7BDB4','#FBD3CC'][k]}" transform="rotate(${i*36+k*18} 0 ${-H})"/>`;head+=`<circle cy="${-H}" r="1.2" fill="#F2C35E"/>`}
   else if(type==='lily'){for(let i=0;i<6;i++)head+=`<path d="M0 ${-H}l-1.8 -3.5 1.8 -3.5 1.8 3.5z" fill="${i%2?'#FBC8B4':'#FFDCCB'}" transform="rotate(${i*60} 0 ${-H})"/>`;head+=`<circle cy="${-H}" r="1.3" fill="#E58C6F"/>`}
   else if(type==='orchid'){head=[0,72,144,216,288].map((a,i)=>`<ellipse cx="0" cy="${-H-3.4}" rx="${i===0?3.4:2.6}" ry="3.6" fill="${i===0?'#F3C6E2':'#FBE6F2'}" transform="rotate(${a+180} 0 ${-H})"/>`).join('')+`<circle cy="${-H}" r="1.6" fill="#D46AA9"/>`}
+  else if(type==='redpoppy'){for(let i=0;i<4;i++)head+=`<circle cx="0" cy="${-H-3.4}" r="4.4" fill="${i%2?'#EE7F7A':'#F39590'}" transform="rotate(${i*90+45} 0 ${-H})"/>`;head+=`<circle cy="${-H}" r="2" fill="#3E3A4A"/>`}
+  else if(type==='pansy'){head=`<ellipse cx="-3" cy="${-H-3}" rx="3.4" ry="3.8" fill="#9B7FD4"/><ellipse cx="3" cy="${-H-3}" rx="3.4" ry="3.8" fill="#9B7FD4"/><ellipse cx="-3.4" cy="${-H+1}" rx="3.2" ry="3" fill="#F6D77A"/><ellipse cx="3.4" cy="${-H+1}" rx="3.2" ry="3" fill="#F6D77A"/><ellipse cy="${-H+2.6}" rx="3.4" ry="3.2" fill="#F2C35E"/><path d="M-1.6 ${-H+1}l1.6 2 1.6-2" stroke="#6E4FB0" stroke-width=".7" fill="none"/><circle cy="${-H+.6}" r=".9" fill="#3E3A4A"/>`}
+  else if(type==='aster'){for(let i=0;i<16;i++)head+=`<ellipse cx="0" cy="${-H-4.6}" rx=".9" ry="3.6" fill="${i%2?'#C8B3F0':'#B39BE8'}" transform="rotate(${i*22.5} 0 ${-H})"/>`;head+=`<circle cy="${-H}" r="2.2" fill="#F2C35E"/>`}
+  else if(type==='zinnia'){for(let k=0;k<3;k++)for(let i=0;i<9;i++)head+=`<ellipse cx="0" cy="${-H-(4.8-k*1.4)}" rx="${2-k*.4}" ry="${2.6-k*.5}" fill="${['#F48C7A','#F7A493','#FBC3B6'][k]}" transform="rotate(${i*40+k*20} 0 ${-H})"/>`;head+=`<circle cy="${-H}" r="1.3" fill="#E9B22E"/>`}
+  else if(type==='hyacinth'){for(let i=0;i<9;i++)head+=`<circle cx="${(i%3-1)*2.4}" cy="${-H-6+Math.floor(i/3)*3.2}" r="1.9" fill="${i<3?'#F9CDE2':'#F2A9CB'}"/>`;head+=`<circle cy="${-H-8.6}" r="1.5" fill="#FBDCEB"/>`}
+  else if(type==='clematis'){for(let i=0;i<6;i++)head+=`<path d="M0 ${-H}l-2 -4.4 2 -2.6 2 2.6z" fill="${i%2?'#A88FE3':'#BBA6EE'}" transform="rotate(${i*60} 0 ${-H}) scale(1.25)"/>`;head+=`<circle cy="${-H}" r="1.5" fill="#F6E7A8"/>`}
   else if(type==='anemone'){for(let i=0;i<6;i++)head+=`<ellipse cx="0" cy="${-H-4}" rx="3" ry="4.2" fill="#FFFFFF" stroke="#E6E1EE" stroke-width=".4" transform="rotate(${i*60} 0 ${-H})"/>`;head+=`<circle cy="${-H}" r="2.4" fill="#3E3A5A"/><circle cy="${-H}" r="3.6" fill="none" stroke="#6E6A8E" stroke-width=".6" stroke-dasharray="1 1"/>`}
   else if(type==='marigold'){for(let k=0;k<2;k++)for(let i=0;i<12;i++)head+=`<ellipse cx="0" cy="${-H-(4.4-k*1.6)}" rx="${1.9-k*.4}" ry="${3.2-k*.8}" fill="${k?'#F7B24A':'#F29B38'}" transform="rotate(${i*30+k*15} 0 ${-H})"/>`;head+=`<circle cy="${-H}" r="1.5" fill="#C9702A"/>`}
   else if(type==='camellia'){head=`<circle cy="${-H}" r="6.2" fill="#F29CB3"/>`+[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="${-H-3}" rx="3" ry="3.4" fill="#F6B6C8" transform="rotate(${a+36} 0 ${-H})"/>`).join('')+`<circle cy="${-H}" r="2.2" fill="#FBD9E3"/><circle cy="${-H}" r="1" fill="#F2C35E"/>`}
@@ -1749,8 +1790,8 @@ function gardenSVG(compact){
   if(u.lantern&&u.tree){o+=`<path d="M78 ${gy-26}Q140 ${gy-8} 200 ${gy-22}" stroke="#C9B9A6" stroke-width=".8" fill="none"/>`+[96,120,146,172,194].map((x,i)=>`<g><circle cx="${x}" cy="${gy-19+(i%2)*3}" r="6" fill="#FFD6C2" opacity=".35" class="glow"/><rect x="${x-3}" y="${gy-23+(i%2)*3}" width="6" height="8" rx="3" fill="${i%2?'#FFD6C2':'#F7CBD6'}"/></g>`).join('')}
   /* Háttér: fák, fényfüzér, díszek (a virágok mögött) */
   /* Az új kertelemek kicsinyítve: [azonosító, x (közép), talajszint, méret, csak a nagy kertben] */
-  const GA=(id,x,y,k)=>`<g transform="translate(${(x-28*k).toFixed(1)} ${(y-50*k).toFixed(1)}) scale(${k})">${GARDEN_ART[id]}</g>`;
-  [['pine',16,gy+4,.95],['wisteria',268,gy+8,.85],['greenhouse',196,gy+6,.75],['hedge',140,gy+24,.7],['hammock',96,gy+20,.7],['beehive',346,gy+34,.55],['deer',168,gy+16,.7],['owl',u.oak?318:24,u.oak?gy-40:gy-36,.42,1],['frog',214,gy+74,.42,1],['bridge',238,gy+64,.8,1],['duck',258,gy+60,.5,1]]
+  const GA=(id,x,y,k)=>`<g transform="translate(${(x-28*k).toFixed(1)} ${(y-50*k).toFixed(1)}) scale(${k})">${GARDEN_ART[id].replace(/^<rect width="56"[^>]*\/>/,'')}</g>`;
+  [['pine',16,gy+4,.95],['wisteria',268,gy+8,.85],['greenhouse',196,gy+6,.75],['hedge',140,gy+24,.7],['hammock',96,gy+20,.7],['beehive',346,gy+34,.55],['deer',168,gy+16,.7],['owl',u.oak?318:24,u.oak?gy-40:gy-36,.42,1],['frog',214,gy+74,.42,1],['bridge',238,gy+64,.8,1],['duck',258,gy+60,.5,1],['fern',6,gy+30,.5],['lilac',112,gy+10,.7],['olive',330,gy+54,.5],['peachtree',300,gy+6,.85],['robin',u.tree?52:150,u.tree?gy-46:gy-12,.4],['puppy',120,gy+66,.5],['fox',36,gy+22,.55],['turtle',190,gy+78,.4,1],['swan',226,gy+58,.55,1],['gnome',72,gy+74,.5],['mailbox',350,gy+14,.55],['flowerbike',276,gy+76,.6,1],['gazebo',236,gy+6,.85],['well',58,gy+8,.65],['carnival',180,gy-58,1.4,1],['womensday',150,gy+80,.55,1],['mothersday',200,gy-40,.8],['sunfield',320,gy+30,.8],['harvest',344,gy-6,.6],['advent',178,gy+84,.6,1],['newyear',290,gy-70,.6,1]]
    .forEach(([id,x,y,k,big])=>{if(u[id]&&(!big||!compact)&&(id!=='bridge'&&id!=='duck'||u.pond))o+=GA(id,x,y,k)});
   if(u.magnolia)o+=`<g transform="translate(118 ${gy+8})"><g class="sway" style="animation-duration:8.5s"><path d="M0 0l-1-26M-1-16l-9-8M-1-20l8-7" style="stroke:var(--trunk)" stroke-width="2.6" fill="none" stroke-linecap="round"/>${[[-10,-26],[7,-29],[-2,-32],[-12,-20],[10,-22],[2,-24]].map(([a,b])=>`<path d="M${a-3} ${b}q3-6 6 0q-3 3-6 0z" fill="#FBE6EE" stroke="#EFC3D2" stroke-width=".5"/>`).join('')}</g></g>`;
   if(u.appletree&&!compact)o+=`<g transform="translate(205 ${gy+6})"><g class="sway" style="animation-duration:9.5s"><path d="M-3 0l1-24h4l1 24z" style="fill:var(--trunk)"/><circle cy="-34" r="16" fill="#BFE0BE"/><circle cx="-11" cy="-27" r="10" fill="#B2D9B3"/><circle cx="11" cy="-27" r="11" fill="#C8E7C6"/>${[[-8,-34],[5,-38],[10,-26],[-3,-25],[-12,-28]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2" fill="#F08F95"/>`).join('')}</g></g>`;
@@ -1779,7 +1820,7 @@ function gardenSVG(compact){
   if(u.bush)o+=[[150,gy+6],[24,gy+12]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle cx="-9" cy="-6" r="10" fill="#B9DDBE"/><circle cx="8" cy="-7" r="11" fill="#A9D6AE"/><circle cy="-13" r="10" fill="#C6E6C8"/>${[[-10,-12],[2,-18],[10,-9],[-3,-6]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3.4" fill="#CFE2F6"/>`).join('')}</g>`).join('');
   if(u.bench&&!compact)o+=`<g transform="translate(118 ${gy+30})"><rect x="-18" y="-9" width="36" height="3" rx="1.5" fill="#D9C4AE"/><rect x="-18" y="-15" width="36" height="3" rx="1.5" fill="#E8D9C8"/><rect x="-15" y="-6" width="2" height="7" fill="#C2AA93"/><rect x="13" y="-6" width="2" height="7" fill="#C2AA93"/></g>`;
   const types=['lav','rose'];if(u.tulip)types.push('tulip');if(u.poppy)types.push('poppy');if(u.daisy)types.push('daisy');if(u.sunflower)types.push('sunflower');if(u.forget)types.push('forget');if(u.rose)types.push('gardenrose');if(u.peony)types.push('peony');if(u.bell)types.push('bell');if(u.snowdrop)types.push('snowdrop');if(u.tulipfield)types.push('tulip','tulip');if(u.lavfield)types.push('lav','lav');
-  for(const k of ["violet","crocus","cosmos","iris","lilyvalley","dahlia","lily","orchid","marigold","anemone","cornflower","gerbera","camellia","hibiscus"])if(u[k])types.push(k);
+  for(const k of ["violet","crocus","cosmos","iris","lilyvalley","dahlia","lily","orchid","marigold","anemone","cornflower","gerbera","camellia","hibiscus","redpoppy","pansy","aster","zinnia","hyacinth","clematis"])if(u[k])types.push(k);
   const cols=S.habits.map(h=>COLORS[h.color]);const n=Math.min(T,compact?34:80);const pts=[];
   for(let i=0;i<n;i++){let x,y,t=0;do{x=10+r()*340;y=gy+22+r()*(Hh-gy-30);t++}while(pond&&((x-pond.x)**2/(pond.rx+8)**2+(y-pond.y)**2/(pond.ry+10)**2)<1&&t<20);pts.push({x,y,i})}
   pts.sort((a,b)=>a.y-b.y).forEach(p=>{const s=.55+(p.y-gy)/(Hh-gy)*.6;const ty=types[p.i%types.length];o+=flower(p.x,p.y,s,ty==='rose'?'bloom':ty==='gardenrose'?'rose':ty,cols[p.i%cols.length]||'#CBB7F7',r()*5,S.lastBloom&&p.i===n-1&&Date.now()-S.lastBloom<4000)});
@@ -1880,7 +1921,7 @@ garden(){
   <div class="sec-h"><h2>Gyűjtemény</h2><span class="muted">${got} feloldva</span></div>
   ${[...new Set(us.map(x=>x.c))].map(c=>{const list=us.filter(x=>x.c===c);return`<div class="lbl" style="margin-top:6px">${c} · ${list.filter(x=>x.got).length}/${list.length}</div><div class="coll">${list.map(u=>`<div class="item ${u.got?'':'locked'}"><span class="art" style="background:${u.col}">${unlockArt(u.id)}</span><b>${u.n}</b><span class="rar ${u.r}">${{k:'Gyakori',r:'Ritka',s:'Különleges',l:'Legendás'}[u.r]}</span><small>${u.got?'Feloldva':`${u.d} · ${Math.min(u.v,u.g)}/${u.g}`}</small></div>`).join('')}</div>`}).join('')}
   <div class="sec-h"><h2>Így nő a kerted</h2></div>
-  <section class="card tips">${[['sprout','mint','Minden kipipált szokás egy új virágot növeszt és 10 szirmot ad.'],['flame','peach','A hosszú sorozatok ritka növényeket oldanak fel: 7 nap pipacs, 30 nap lótuszos tó, 100 nap bölcs tölgy.'],['sun','gold','A reggeli ráhangolódás és az esti reflexió 15-15 szirmot ér.'],['heart','rose','A kerted sosem hervad el. Ha kihagysz egy napot, a növények csak pihennek.']].map(([i,c,t])=>`<div class="tip"><span class="ic" style="background:var(--${c})">${ic(i,18)}</span><p>${t}</p></div>`).join('')}</section>`
+  <section class="card tips">${[['sprout','mint','Minden kipipált szokás egy új virágot növeszt és 5 szirmot ad.'],['flame','peach','A hosszú sorozatok ritka növényeket oldanak fel: 7 nap pipacs, 30 nap lótuszos tó, 100 nap bölcs tölgy.'],['sun','gold','A reggeli ráhangolódás és az esti reflexió 15-15 szirmot ér.'],['heart','rose','A kerted sosem hervad el. Ha kihagysz egy napot, a növények csak pihennek.']].map(([i,c,t])=>`<div class="tip"><span class="ic" style="background:var(--${c})">${ic(i,18)}</span><p>${t}</p></div>`).join('')}</section>`
 },
 cycle(){
   if(!S.cycleOn)return`<div class="top">${backBtn()}<h1>Ciklusom</h1></div><section class="card" style="text-align:center;padding:30px 22px"><div style="width:64px;height:64px;margin:0 auto 14px;border-radius:22px;background:var(--rose);display:grid;place-items:center;color:var(--on-pastel)">${ic('cycle',28)}</div><h2 style="font-size:22px">Ismerd meg a ritmusod</h2><p class="muted" style="margin-block:8px 18px">A cikluskövetés fázisonként személyre szabott ajánlásokat ad. Az adataid titkosítva, csak nálad tárolódnak.</p><button class="btn block" data-a="cycleOn">Cikluskövetés bekapcsolása</button></section>`;
@@ -2006,6 +2047,27 @@ function unlockArt(id){const m={sunflower:flower(28,47,1.2,'sunflower'),forget:f
 
 /* Az új kertelemek rajzai (56×56-os dobozban, a talaj kb. 50-nél): a gyűjteményben és kicsinyítve a kertben is ezek jelennek meg */
 const GARDEN_ART={
+  fern:'<path d="M28 50V20" stroke="#7DB57F" stroke-width="2"/>'+[0,1,2,3,4,5].map(i=>`<path d="M28 ${46-i*5}q-${12-i*1.4} -2 -${15-i*1.8} -${6-i*.4}M28 ${46-i*5}q${12-i*1.4} -2 ${15-i*1.8} -${6-i*.4}" stroke="#8CC78B" stroke-width="${3-i*.3}" fill="none" stroke-linecap="round"/>`).join(''),
+  lilac:'<rect x="26" y="34" width="4" height="16" fill="#B9A08C"/><circle cx="20" cy="34" r="9" fill="#A9D6AE"/><circle cx="36" cy="34" r="9" fill="#B9DDBE"/>'+[[18,20],[30,14],[40,22],[24,28],[36,30]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="8" fill="${i%2?'#C9B6F2':'#B49BE8'}"/>`).join(''),
+  olive:'<path d="M18 38l2 12h16l2-12z" fill="#E8B9A0"/><path d="M28 38c-1-8 2-14 0-22" stroke="#9C8A74" stroke-width="2.4" fill="none"/>'+[[20,18],[34,14],[28,10],[22,26],[36,24]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="3" fill="#B7C99A" transform="rotate(-20 ${x} ${y})"/>`).join('')+'<circle cx="31" cy="20" r="1.8" fill="#6E7F4E"/><circle cx="24" cy="15" r="1.8" fill="#6E7F4E"/>',
+  peachtree:'<rect x="26" y="30" width="4" height="20" fill="#B9A08C"/><circle cx="28" cy="22" r="14" fill="#C6E6C8"/><circle cx="17" cy="28" r="8" fill="#B9DDBE"/><circle cx="39" cy="28" r="8" fill="#CBE8CA"/>'+[[22,20],[33,17],[36,27],[25,29],[18,26],[29,12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.8" fill="#FFB89A"/>`).join(''),
+  robin:'<g transform="translate(28 32) scale(2.4)"><ellipse rx="5" ry="4" fill="#A98B74"/><ellipse cx="1.5" cy="1" rx="3" ry="2.6" fill="#F08B5E"/><circle cx="4" cy="-3" r="2.6" fill="#A98B74"/><circle cx="4.4" cy="-3.3" r=".6" fill="#2E2A28"/><path d="M6.4 -3l2 .5-2 .7z" fill="#E9C97E"/><path d="M-5 0l-4 1.6" stroke="#8A6E5A" stroke-width="1.6" stroke-linecap="round"/><path d="M0 4v2.4M2 4v2.4" stroke="#8A6E5A" stroke-width=".6"/></g>',
+  puppy:'<g transform="translate(28 36) scale(2)"><ellipse rx="7" ry="5" fill="#E9C9A0"/><circle cx="-6" cy="-4" r="4.4" fill="#E9C9A0"/><ellipse cx="-9" cy="-3" rx="1.8" ry="3.4" fill="#C99872"/><ellipse cx="-3" cy="-6.6" rx="1.6" ry="3" fill="#C99872" transform="rotate(30 -3 -6.6)"/><circle cx="-7" cy="-4.4" r=".6" fill="#2E2A28"/><circle cx="-9.6" cy="-2.6" r=".8" fill="#2E2A28"/><path d="M6 -2q4 -4 3 -6" stroke="#E9C9A0" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M-4 4v3M3 4v3" stroke="#D9B48A" stroke-width="1.6" stroke-linecap="round"/></g>',
+  fox:'<g transform="translate(28 36) scale(2)"><path d="M6 2q8 -2 7 -9q-3 3 -7 3z" fill="#F2A65A"/><path d="M12 -6q1 -2 0 -3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><ellipse rx="6.4" ry="4.4" fill="#F2A65A"/><path d="M-9 -5l2 -6 3 4zM-3 -6l1 -6 3 5z" fill="#F2A65A"/><path d="M-10 -3q4 -6 9 -2q-1 5 -5 6q-3 0 -4 -4z" fill="#F2A65A"/><path d="M-10 -2.6q3 2 5 3.6q-3 1 -5 -3.6z" fill="#FFF4EA"/><circle cx="-6.2" cy="-3.6" r=".6" fill="#2E2A28"/><circle cx="-10" cy="-2.6" r=".6" fill="#2E2A28"/><path d="M-3 4v3M3 4v3" stroke="#B86B33" stroke-width="1.4" stroke-linecap="round"/></g>',
+  turtle:'<g transform="translate(28 40) scale(2)"><ellipse cx="7.6" cy="-1" rx="2.6" ry="2" fill="#A9D6AE"/><path d="M-7 1a7 6 0 0 1 14 0z" fill="#8CBF8F"/><path d="M-4 1l2 -4h4l2 4M0 -3v4" stroke="#6E9E70" stroke-width=".7" fill="none"/><circle cx="8.4" cy="-1.4" r=".5" fill="#2E2A28"/><path d="M-5 1.4v1.6M4 1.4v1.6" stroke="#A9D6AE" stroke-width="1.6" stroke-linecap="round"/></g>',
+  swan:'<ellipse cx="28" cy="44" rx="24" ry="6" fill="#CFE2F6"/><g transform="translate(24 40) scale(2.2)"><path d="M-7 0q0 -5 8 -5q5 0 6 5z" fill="#FFFFFF" stroke="#E6E6EE" stroke-width=".4"/><path d="M5 -1q2 -6 -1 -10q-2 -2 -3 1" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M1 -10l-2 1" stroke="#F2A65A" stroke-width="1.4" stroke-linecap="round"/><circle cx="2" cy="-10.4" r=".5" fill="#2E2A28"/></g>',
+  gnome:'<g transform="translate(28 50)"><ellipse cy="-1" rx="10" ry="3" fill="#B9A08C" opacity=".5"/><path d="M-8 -2q0 -12 8 -12t8 12z" fill="#7FA7EE"/><path d="M-6 -14q0 6 6 8q6 -2 6 -8z" fill="#FFFFFF"/><circle cy="-17" r="5" fill="#F7D3B8"/><circle cx="1.4" cy="-16" r="1.4" fill="#F2A6A0"/><path d="M-7 -19q7 -22 12 -1z" fill="#E8828A"/><circle cx="5" cy="-20" r="1.6" fill="#E8828A"/></g>',
+  mailbox:'<rect x="26.5" y="30" width="3" height="20" fill="#B9A08C"/><path d="M14 20q0 -9 10 -9h8q10 0 10 9v12H14z" fill="#F5BCCB"/><rect x="14" y="20" width="28" height="12" fill="#F7CBD6"/><path d="M42 14v10h5v-5z" fill="#E8828A"/><path d="M42 14v-2" stroke="#9C8A74"/>'+[[16,12],[22,9],[28,10]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3" fill="${['#F6D77A','#CBB7F7','#A9D6AE'][i]}"/>`).join(''),
+  flowerbike:'<circle cx="14" cy="40" r="9" fill="none" stroke="#7F8FA6" stroke-width="2"/><circle cx="42" cy="40" r="9" fill="none" stroke="#7F8FA6" stroke-width="2"/><path d="M14 40l10 -14h12l6 14M24 26l6 14h-16M36 26l-2 -6h4" stroke="#AFCDEE" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M36 20h-6" stroke="#7F8FA6" stroke-width="2" stroke-linecap="round"/><rect x="38" y="24" width="12" height="7" rx="2" fill="#D9C4AE"/>'+[[40,22],[44,20],[48,22]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="${['#F5BCCB','#F6D77A','#CBB7F7'][i]}"/>`).join(''),
+  gazebo:'<path d="M8 22L28 8l20 14z" fill="#E8D9C8"/><path d="M8 22h40" stroke="#C9B49A" stroke-width="2"/><path d="M12 22v28M44 22v28M28 22v28" stroke="#F4EDE4" stroke-width="3"/><path d="M12 22v28M44 22v28" stroke="#C9B49A" stroke-width=".8"/><path d="M10 50h36" stroke="#C9B49A" stroke-width="2.4"/>'+[16,22,34,40].map((x,i)=>`<circle cx="${x}" cy="${24+(i%2)*2}" r="2.2" fill="${i%2?'#F5BCCB':'#CBB7F7'}"/>`).join(''),
+  well:'<path d="M12 50V34h32v16z" fill="#E4DED8"/><path d="M12 38h32M12 44h32M20 34v16M30 34v16M38 34v16" stroke="#C9C0B8" stroke-width=".8"/><ellipse cx="28" cy="34" rx="16" ry="3.6" fill="#9FC9E6"/><path d="M14 34V14M42 34V14" stroke="#B9946E" stroke-width="2.4"/><path d="M10 16L28 6l18 10z" fill="#D9A08C"/><path d="M28 16v12" stroke="#9C8A74"/><rect x="25" y="26" width="6" height="5" rx="1" fill="#B9946E"/>'+[[18,12],[38,12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#F6D77A" opacity=".8"/>`).join(''),
+  carnival:[...Array(18)].map((_,i)=>`<rect x="${6+(i*13)%44}" y="${6+(i*17)%40}" width="4" height="${i%3?4:7}" rx="1" fill="${['#F5BCCB','#CBB7F7','#F6D77A','#A9D6AE','#AFCDEE'][i%5]}" transform="rotate(${i*37} ${8+(i*13)%44} ${8+(i*17)%40})"/>`).join('')+'<path d="M16 46q12 -10 24 0" stroke="#E8828A" stroke-width="1.6" fill="none"/>',
+  womensday:'<path d="M20 50l8-20 8 20" stroke="#8DBE95" stroke-width="2" fill="none"/>'+[[20,26,'#F2A9BC'],[28,20,'#F5BCCB'],[36,26,'#EFA2B5'],[24,30,'#F7CBD6'],[32,30,'#E9A8B8']].map(([x,y,c])=>`<path d="M${x-4} ${y-5}c0 5 2 7 4 7s4-2 4-7l-2 2.5-2-4-2 4z" fill="${c}"/>`).join('')+'<path d="M21 40q7 4 14 0l-2 4h-10z" fill="#F7E2C6"/>',
+  mothersday:[[18,26,1.3],[36,22,1.1],[30,38,.9]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k*2.4})"><path d="M0 2c-3-2.5-5-4-5-6a2.5 2.5 0 0 1 5-1 2.5 2.5 0 0 1 5 1c0 2-2 3.5-5 6z" fill="#F5A9B8"/></g>`).join('')+'<path d="M10 50q18 -8 36 0" stroke="#A9D6AE" stroke-width="2" fill="none"/>',
+  sunfield:[[12,46,.8],[24,44,1],[36,46,.9],[46,44,.75],[18,36,.7],[40,34,.7]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0v-14" stroke="#8DBE95" stroke-width="1.6"/>${[...Array(10)].map((_,i)=>`<ellipse cy="-21" rx="1.8" ry="4" fill="#F6D77A" transform="rotate(${i*36} 0 -16)"/>`).join('')}<circle cy="-16" r="3.4" fill="#A07D52"/></g>`).join(''),
+  harvest:'<path d="M28 8q-2 6 2 8" stroke="#8D7B5A" stroke-width="1.6" fill="none"/><path d="M30 12q8 -6 14 0q-6 4 -14 0z" fill="#A9D6AE"/>'+[[24,18],[30,18],[36,18],[21,24],[27,24],[33,24],[39,24],[24,30],[30,30],[36,30],[27,36],[33,36],[30,42]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="#A98FD8"/><circle cx="${x-1}" cy="${y-1}" r="1" fill="#D6C7F2"/>`).join(''),
+  advent:'<ellipse cx="28" cy="40" rx="20" ry="8" fill="none" stroke="#7DB57F" stroke-width="5"/>'+[...Array(10)].map((_,i)=>{const a=i*Math.PI/5;return`<circle cx="${(28+20*Math.cos(a)).toFixed(1)}" cy="${(40+8*Math.sin(a)).toFixed(1)}" r="2" fill="${i%2?'#E8828A':'#5E9C6B'}"/>`}).join('')+[[14,30],[24,26],[34,26],[44,30]].map(([x,y],i)=>`<rect x="${x-2.4}" y="${y}" width="4.8" height="10" rx="1" fill="${i===2?'#F5BCCB':'#CBB7F7'}"/><path d="M${x} ${y-1}q-1.6 -3 0 -5q1.6 2 0 5z" fill="#F6C945"/>`).join(''),
+  newyear:'<rect width="56" height="56" rx="12" fill="#2E2650"/>'+[[18,20,'#F6D77A'],[38,16,'#F5BCCB'],[30,34,'#AFCDEE']].map(([x,y,c])=>[...Array(10)].map((_,i)=>{const a=i*Math.PI/5;return`<path d="M${x} ${y}L${(x+9*Math.cos(a)).toFixed(1)} ${(y+9*Math.sin(a)).toFixed(1)}" stroke="${c}" stroke-width="1.4" stroke-linecap="round"/>`}).join('')+`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join('')+'<circle cx="10" cy="44" r="1" fill="#fff"/><circle cx="46" cy="46" r="1" fill="#fff"/>',
   hedge:'<rect x="6" y="30" width="44" height="18" rx="8" fill="#9FCB9A"/>'+[10,18,26,34,42].map((x,i)=>`<circle cx="${x+2}" cy="${31+(i%2)}" r="6" fill="${i%2?'#AFD6A9':'#94C28F'}"/>`).join('')+'<rect x="6" y="46" width="44" height="3" rx="1.5" fill="#B9A08C"/>',
   pine:'<rect x="26" y="40" width="4" height="10" fill="#B9A08C"/><path d="M28 4l-12 16h7l-10 12h8l-11 10h36l-11-10h8l-10-12h7z" fill="#8FC2B0"/><path d="M28 4l-6 8M28 18l-6 6M28 30l-8 6" stroke="#B9DDCF" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
   wisteria:'<path d="M8 50V14M48 50V14M6 14h44" stroke="#B9A08C" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+[12,18,24,30,36,42].map((x,i)=>`<path d="M${x} 15v${10+(i%3)*4}" stroke="#A9D6AE" stroke-width="1"/>`+[0,1,2,3].map(k=>`<ellipse cx="${x+(k%2?1:-1)}" cy="${17+k*3+(i%3)*1.2}" rx="2.2" ry="1.8" fill="${k<2?'#C9B6F2':'#B49BE8'}"/>`).join('')).join(''),
@@ -2020,7 +2082,7 @@ const GARDEN_ART={
 };
 /* A további kertelemek ikonjai a Gyűjteményben */
 function unlockArt2(id){
-  const fl=['violet','crocus','cosmos','iris','lilyvalley','dahlia','lily','orchid','marigold','anemone','cornflower','gerbera','camellia','hibiscus'];if(fl.includes(id))return flower(id==='lilyvalley'?24:28,47,1.3,id);
+  const fl=['violet','crocus','cosmos','iris','lilyvalley','dahlia','lily','orchid','marigold','anemone','cornflower','gerbera','camellia','hibiscus','redpoppy','pansy','aster','zinnia','hyacinth','clematis'];if(fl.includes(id))return flower(id==='lilyvalley'?24:28,47,1.3,id);
   const HEART='M0 2c-3-2.5-5-4-5-6a2.5 2.5 0 0 1 5-1 2.5 2.5 0 0 1 5 1c0 2-2 3.5-5 6z';
   return({
   ...GARDEN_ART,
@@ -2294,7 +2356,7 @@ function medTick(){const t=Date.now(),left=Math.max(0,medEnd-t),el=$('#medTime')
   el.textContent=`${pad(Math.floor(left/60000))}:${pad(Math.floor(left/1000)%60)}`;
   const tech=MEDT[(S.ui.med||{t:0}).t];
   if(t>=medPhEnd){medPh=(medPh+1)%tech.p.length;const[name,sec]=tech.p[medPh];medPhEnd=t+sec*1000;$('#medPhase').textContent=name;const b=$('#breath');b.style.transitionDuration=sec+'s';if(name==='Belégzés')b.dataset.ph='in';else if(name==='Kilégzés')b.dataset.ph='out'}
-  if(left<=0){stopMed();const m=S.ui.med||{min:10,t:0};S.med.push({date:TODAY,min:m.min,tech:tech.n});const hb=markHabit('Meditáció');save();render(true);petalsFall(26);toast(hb?'Meditáció kész · +10 szirom 🌸':'Meditáció mentve 🌸');checkBadges()}}
+  if(left<=0){stopMed();const m=S.ui.med||{min:10,t:0};S.med.push({date:TODAY,min:m.min,tech:tech.n});const hb=markHabit('Meditáció');save();render(true);petalsFall(26);toast(hb?'Meditáció kész · +5 szirom 🌸':'Meditáció mentve 🌸');checkBadges()}}
 function readSl(){if(!slDraft)slDraft=JSON.parse(JSON.stringify(S.sleep[TODAY]||{bed:'23:00',wake:'07:00',q:0,dream:'',tags:[]}));const b=$('#slb'),w=$('#slw'),d=$('#sld');if(b&&b.value)slDraft.bed=b.value;if(w&&w.value)slDraft.wake=w.value;if(d)slDraft.dream=d.value}
 /* Egyéb kapcsolat: saját szöveg (a c.rel-ben tárolva), ha nem a négy alapérték egyike */
 const relOther=c=>!!c.relO||(!!c.rel&&!RELS.includes(c.rel));
@@ -2341,10 +2403,10 @@ const EXTRA_A={
  fday(el){S.ui.fday=+el.dataset.v;render(true)},
  fset(el){S.fitness.plan[fSel()]=el.dataset.v;save();render(true)},
  fmin(el){const k=fKey(),l=S.fitness.log[k]||{done:false,min:30};l.min=Math.max(5,Math.min(180,l.min+ +el.dataset.v));S.fitness.log[k]=l;save();render(true)},
- fdone(){const k=fKey(),l=S.fitness.log[k]||{done:false,min:30};l.done=!l.done;S.fitness.log[k]=l;const hb=l.done&&k===TODAY&&markHabit('Edzés');save();render(true);if(l.done){petalsFall(18);toast(hb?'Edzés kész · +10 szirom 💪':'Edzés rögzítve 💪');checkBadges()}},
+ fdone(){const k=fKey(),l=S.fitness.log[k]||{done:false,min:30};l.done=!l.done;S.fitness.log[k]=l;const hb=l.done&&k===TODAY&&markHabit('Edzés');save();render(true);if(l.done){petalsFall(18);toast(hb?'Edzés kész · +5 szirom 💪':'Edzés rögzítve 💪');checkBadges()}},
  skt(el){S.ui.skt=el.dataset.v;render(true)},
  skstep(el){const t=S.ui.skt||'am',lg=S.skin.log[TODAY]||(S.skin.log[TODAY]={am:[],pm:[],skin:0}),i=+el.dataset.v;lg[t]=lg[t].includes(i)?lg[t].filter(x=>x!==i):[...lg[t],i];
-  const full=lg.am.length>=S.skin.am.length&&lg.pm.length>=S.skin.pm.length;const hb=full&&markHabit('Bőrápolás');save();render(true);if(full){petalsFall(20);toast(hb?'Teljes rutin kész · +10 szirom ✨':'Teljes bőrápolási rutin kész ✨')}},
+  const full=lg.am.length>=S.skin.am.length&&lg.pm.length>=S.skin.pm.length;const hb=full&&markHabit('Bőrápolás');save();render(true);if(full){petalsFall(20);toast(hb?'Teljes rutin kész · +5 szirom ✨':'Teljes bőrápolási rutin kész ✨')}},
  skadd(){const i=$('#sknew'),v=i&&i.value.trim();if(!v)return;S.skin[S.ui.skt||'am'].push(v);save();render(true);toast('Lépés hozzáadva')},
  skday(el){const lg=S.skin.log[TODAY]||(S.skin.log[TODAY]={am:[],pm:[],skin:0});lg.skin=+el.dataset.v;save();render(true)},
  medStart(){if(medT){stopMed();render(true);toast('Meditáció leállítva');return}const m=S.ui.med||{min:10,t:0};medEnd=Date.now()+m.min*60000;medPh=-1;medPhEnd=0;$('#medBtn').innerHTML=ic('close',18)+' Leállítás';medTick();medT=setInterval(medTick,250)},
@@ -2369,7 +2431,7 @@ const EXTRA_A={
  thSave(){const s={id:uid(),date:$('#tsd').value||TODAY,topics:$('#tst').value.trim(),take:$('#tsk').value.trim(),home:$('#tsh').value.trim()};if(!s.topics&&!s.take&&!s.home){toast('Írj legalább egy gondolatot');return}S.therapy.sessions.push(s);save();closeSheet();render(true);toast('Jegyzet mentve')},
  slq(el){readSl();slDraft.q=+el.dataset.v;render(true)},
  sltag(el){readSl();const v=el.dataset.v;slDraft.tags=slDraft.tags.includes(v)?slDraft.tags.filter(x=>x!==v):[...slDraft.tags,v];render(true)},
- slSave(){readSl();const isNew=!S.sleep[TODAY];S.sleep[TODAY]=slDraft;slDraft=null;const hb=sHrs(S.sleep[TODAY])>=7&&(markHabit('Korai lefekvés')|(sHrs(S.sleep[TODAY])>=8&&markHabit('8 óra alvás')));save();render(true);toast(isNew?(hb?'Alvás mentve · +10 szirom 🌙':'Alvás mentve 🌙'):'Alvásnapló frissítve')}
+ slSave(){readSl();const isNew=!S.sleep[TODAY];S.sleep[TODAY]=slDraft;slDraft=null;const hb=sHrs(S.sleep[TODAY])>=7&&(markHabit('Korai lefekvés')|(sHrs(S.sleep[TODAY])>=8&&markHabit('8 óra alvás')));save();render(true);toast(isNew?(hb?'Alvás mentve · +5 szirom 🌙':'Alvás mentve 🌙'):'Alvásnapló frissítve')}
 };
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='thn'){S.therapy.next=e.target.value;save();render(true)}if(id==='slb'||id==='slw'){readSl();const h=$('#slh');if(h)h.textContent=sHrs(slDraft).toFixed(1).replace('.',',')+' óra alvás'}});
 document.addEventListener('input',e=>{if(e.target.id!=='lfr')return;const id=e.target.dataset.id,v=+e.target.value,inOb=!!$('#ob').innerHTML,sc=inOb?ob.life:S.life.scores;sc[id]=v;
@@ -2550,7 +2612,7 @@ function renderOb(dir){
     ['target','#FFD6C2','Kihívások',`${CHALLENGES.length} tematikus kihívás, például jobb alvás vagy több önbizalom. Minden napra kapsz egy kis feladatot, és látod, hol tartasz.`,['Tematikus kihívások','Napi feladatok','Haladásjelző'],'Profilom · Kihívások'],
     ['image','#CBB7F7','Vision Board','Gyűjtsd össze az álmaidat képekkel és idézetekkel, írd le a céljaidat, és erősítsd magad napi pozitív megerősítésekkel.',['Tábla','Célok','Megerősítések','Háttérkép a telefonodra'],'Profilom · Vision Board']])}
   if(s===4){if(!ob.lfs)ob.lfs=petalOf(ob.areas[0])||AREAS[0].id;b=H('Életvirág','Ismerd meg az Életvirágodat','Nyolc szirom, nyolc életterület. Koppints egy sziromra, és értékeld 1-től 10-ig, most hol tartasz.')+`<div class="lf-wrap">${lifeFlowerSVG(ob.life,ob.lfs,ob.lfAnim)}</div>${lfPanel(ob.lfs,ob.life)}`;ob.lfAnim=false;cta='Ez az én virágom'}
-  if(s===5){b=H('Bloom Kert','Ez a te Bloom Kerted','Minden teljesített szokás egy új virágot növeszt. A kerted veled együtt fejlődik, és soha nem hervad el.')+`<div class="ob-garden">${demoGarden()}</div><div class="tips">${[['check','mint','Kipipálsz egy szokást,','és kinyílik egy virág. +10 szirom.'],['flame','peach','Sorozatot építesz,','és ritka növények költöznek a kertedbe.'],['star','gold','Különleges eredményeket érsz el,','és fák, tó, szezonális díszek jelennek meg.']].map(([i,c,t,d],k)=>`<div class="tip ob-tip" style="animation-delay:${(1.6+k*.18).toFixed(2)}s"><span class="ic" style="background:var(--${c})">${ic(i,18)}</span><p><b style="color:var(--ink)">${t}</b> ${d}</p></div>`).join('')}</div>`;cta='Csodás, tovább'}
+  if(s===5){b=H('Bloom Kert','Ez a te Bloom Kerted','Minden teljesített szokás egy új virágot növeszt. A kerted veled együtt fejlődik, és soha nem hervad el.')+`<div class="ob-garden">${demoGarden()}</div><div class="tips">${[['check','mint','Kipipálsz egy szokást,','és kinyílik egy virág. +5 szirom.'],['flame','peach','Sorozatot építesz,','és ritka növények költöznek a kertedbe.'],['star','gold','Különleges eredményeket érsz el,','és fák, tó, szezonális díszek jelennek meg.']].map(([i,c,t,d],k)=>`<div class="tip ob-tip" style="animation-delay:${(1.6+k*.18).toFixed(2)}s"><span class="ic" style="background:var(--${c})">${ic(i,18)}</span><p><b style="color:var(--ink)">${t}</b> ${d}</p></div>`).join('')}</div>`;cta='Csodás, tovább'}
   if(s===6){skip=true;b=H('Ciklus','Kövessük együtt a ciklusodat?','A tested ritmusa hat az energiádra és a hangulatodra. Fázisonként személyre szabott tippeket adunk.')+`<div class="ob-phases">${Object.values(PHASES).map(p=>`<span style="background:${p.c}">${p.n.split(' ')[0]}</span>`).join('')}</div><button class="opt ${ob.cycle?'on':''}" data-a="obCycle" role="switch" aria-checked="${ob.cycle}"><span class="tile" style="background:var(--rose)">${ic('cycle',18)}</span><div class="grow"><b>Cikluskövetés</b><div class="muted">Titkosítva, csak az eszközödön tárolva</div></div><span class="switch ${ob.cycle?'on':''}" aria-hidden="true"></span></button>${ob.cycle?`<div class="field"><label for="obl">Utolsó menstruációd első napja</label><input class="inp" type="date" id="obl" value="${ob.last||keyOf(addDays(now(),-14))}" max="${TODAY}"></div><div class="row" style="margin-top:14px"><span class="grow muted">Átlagos ciklushossz</span><div class="stepper"><button data-a="obClen" data-v="-1" aria-label="Rövidebb">−</button><b>${ob.clen}</b><button data-a="obClen" data-v="1" aria-label="Hosszabb">+</button></div><span class="muted">nap</span></div>`:''}`;cta=ob.cycle?'Bekapcsolom':'Tovább nélküle'}
   if(s===7){skip=true;ok=ob.mood!=null;b=H('Hangulat','Hogy érzed magad most?','Nincs jó vagy rossz válasz. Ez lesz az első bejegyzés a hangulatnaplódban.')+`<div class="mood-big">${MOODS.map((m,i)=>`<button class="${ob.mood===i?'on':''}" data-a="obMood" data-v="${i}" aria-pressed="${ob.mood===i}"><span class="e">${m.e}</span>${m.n}</button>`).join('')}</div>${ob.mood!=null?`<div class="insight mood-reply">${ic('heart')}<p>${MOOD_REPLY[ob.mood]}</p></div>`:''}`;cta=ok?'Tovább':'Válassz egy hangulatot'}
   if(s===8){b=H('Értesítések','Kérsz kedves emlékeztetőket?','Naponta legfeljebb kettőt küldünk, pontosan a beállított időpontban, akkor is, ha a Bloomsette be van zárva. Soha nem sürgetünk, és bármikor kikapcsolhatod.')+`<div class="notif glass notif-demo"><span class="ap">${LOTUS('obn')}</span><div class="grow"><div class="row"><b class="grow" style="font-size:13px;color:var(--ink)">Bloomsette</b><span class="muted" style="font-size:11px">${ob.mt}</span></div><p style="font-size:13.5px;color:var(--ink)">Jó reggelt${ob.name?', '+esc(ob.name):''}! A kerted vár rád 🌸</p></div></div>
@@ -2607,7 +2669,7 @@ const A={
   const before=todays().filter(h=>!isT(h)).every(h=>isDone(h,k));
   if(was)S.log[k]=S.log[k].filter(x=>x!==id);else{S.log[k].push(id);S.lastBloom=Date.now()}save();render(true);
   if(!was){const c=view.querySelector(`.habit[data-h="${id}"] .chk`);if(c){c.classList.add('burst')}const all=todays().filter(h=>!isT(h)).every(h=>isDone(h,k));
-   if(all&&!before){setTimeout(()=>{petalsFall(40);toast('Minden mai szokásod kész. Virágzol! 🌸')},400)}else toast(['+10 szirom · új virág nyílt','Szép volt! +10 szirom','Egy lépéssel közelebb +10 szirom'][Math.floor(Math.random()*3)]);checkBadges()}},
+   if(all&&!before){setTimeout(()=>{petalsFall(40);toast('Minden mai szokásod kész. Virágzol! 🌸')},400)}else toast(['+5 szirom · új virág nyílt','Szép volt! +5 szirom','Egy lépéssel közelebb +5 szirom'][Math.floor(Math.random()*3)]);checkBadges()}},
  quick(){if(S.ui.tab==='money'&&!S.ui.sub){const ty=S.ui.fv==='tx'&&['in','out'].includes(S.ui.ftp)?S.ui.ftp:'';A.addTx(ty?{dataset:{t:ty,lock:'1'}}:null);return}openSheet(`<h2>Gyors hozzáadás</h2><div class="opts" style="margin-top:14px">${[['plus','Új szokás','editHabit','lav'],['smile','Hangulat rögzítése','openCheckin','peach'],['moon','Esti reflexió','openReflect','sky'],['image','Vision Board elem','addVision','rose'],['wallet','Kiadás rögzítése','addTx','mint']].map(([i,n,a,c])=>`<button class="opt" data-a="${a}"><span class="tile" style="background:${COLORS[c]}">${ic(i,18)}</span><b>${n}</b></button>`).join('')}</div>`)},
  closeSheet(){closeSheet()},
  editHabit(el){const h=el.dataset.id&&S.habits.find(x=>x.id===el.dataset.id);draft=h?JSON.parse(JSON.stringify(h)):{name:'',icon:'lotus',color:'lav',cat:'Nyugalom',area:el.dataset.area||'soul',freq:'daily',days:[0,1,2,3,4,5,6],target:3,note:''};habitSheet()},
@@ -2752,7 +2814,7 @@ Object.assign(EXTRA_A,{
  goJournal(el){S.ui.jt=el.dataset.v;A.go({dataset:{s:'journal'}})},
  openBreath(){S.ui.med={min:5,t:0};A.go({dataset:{s:'meditation'}})},
  wSave(){const i=$('#wkg'),v=parseFloat(String(i&&i.value||'').replace(',','.'));if(!(v>=30&&v<=250)){toast('Adj meg egy 30 és 250 kg közötti értéket');return}
-  S.weight=S.weight||{log:{}};S.weight.log[TODAY]=Math.round(v*10)/10;const hb=markHabit('Testsúly mérése')|markHabit('Testsúly követése');save();render(true);toast(hb?'Mérés mentve · +10 szirom':'Mérés mentve')}
+  S.weight=S.weight||{log:{}};S.weight.log[TODAY]=Math.round(v*10)/10;const hb=markHabit('Testsúly mérése')|markHabit('Testsúly követése');save();render(true);toast(hb?'Mérés mentve · +5 szirom':'Mérés mentve')}
 });
 Object.assign(A,EXTRA_A);
 /* ───────── Vision Board ───────── */
@@ -3291,7 +3353,7 @@ function pomoView(){const c=fzCfg(),l=fzLeft(),today=(S.pomo||[]).filter(p=>p.da
   <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><b>${today.length}</b><small>blokk ma</small></div><div class="kpi"><b>${today.reduce((a,p)=>a+p.min,0)}</b><small>perc ma</small></div><div class="kpi"><b>${(S.pomo||[]).length}</b><small>összesen</small></div></div>
   <section class="card chart"><b style="color:var(--ink)">Az elmúlt 7 nap</b>${bars(wk.map(x=>({l:x.l,v:x.v/mx,t:String(x.v)})),'fz')}</section>
   ${today.length?`<section class="card list">${today.slice().reverse().map(p=>`<div class="li"><span style="color:var(--lav-deep)">${ic('flower',18)}</span><span class="grow">${p.label?esc(p.label):'Fókuszblokk'}</span><span class="muted">${p.min} perc</span></div>`).join('')}</section>`:''}
-  <p class="muted" style="text-align:center">Minden befejezett fókuszblokk egy új virágot növeszt a kertedben és 10 szirmot ad.</p>`}
+  <p class="muted" style="text-align:center">Minden befejezett fókuszblokk egy új virágot növeszt a kertedben és 5 szirmot ad.</p>`}
 
 /* ───────── Felismerések (Statisztikák) ───────── */
 function insightsCard(){const L=[],av=a=>a.reduce((x,y)=>x+y,0)/a.length,f1=v=>v.toFixed(1).replace('.',',');
@@ -3395,7 +3457,7 @@ const F_A={
  chStart(el){const p=allCh().find(x=>x.id===el.dataset.v);if(S.ch.cur&&!el.dataset.sure){el.dataset.sure=1;el.textContent='Biztosan? A mostani elvész';return}S.ch.cur={id:p.id,start:TODAY,done:{}};save();render(true);toast(`Elkezdődött: ${p.n} 🌱`)},
  chTick(el){const ci=chInfo();if(!ci)return;const d=+el.dataset.v;if(d>ci.day)return;if(ci.c.done[d])delete ci.c.done[d];else{ci.c.done[d]=1;S.lastBloom=Date.now()}
   if(Object.keys(ci.c.done).length>=ci.len){S.ch.done.push({id:ci.p.id,end:TODAY});S.ch.cur=null;save();render(true);petalsFall(50);toast(`Gratulálok! Teljesítetted: ${ci.p.n} 🏆`);checkBadges();return}
-  save();render(true);if(ci.c.done[d])toast('Szép! +10 szirom 🌸')},
+  save();render(true);if(ci.c.done[d])toast('Szép! Egy nappal közelebb a célhoz 🌸')},
  chNew(){chd={n:'',d:'',len:21,tasks:'',i:'star',c:CH_COLS[((S.ch.own||[]).length)%CH_COLS.length]};chSheet()},
  chEdit(el){const p=(S.ch.own||[]).find(x=>x.id===el.dataset.v);if(!p)return;chd={id:p.id,n:p.n,d:p.d||'',len:p.t.length,tasks:(p.src||p.t).join('\n'),i:p.i,c:p.c};chSheet()},
  chSet(el){chRead();chd[el.dataset.k]=el.dataset.k==='len'?+el.dataset.v:el.dataset.v;const st=$('#sheet').scrollTop;chSheet();$('#sheet').scrollTop=st},
